@@ -995,8 +995,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Referencia odberateľa / osoba, ktorá objednala (pre XML)</label>
-                    <input type="text" id="buyerRef" class="form-control" placeholder="Napr. meno kontaktnej osoby alebo interná referencia" oninput="updateInvoice()">
+                    <label>Referencia odberateľa (pre XML – údaj od odberateľa)</label>
+                    <input type="text" id="buyerRef" class="form-control" placeholder="Napr. referencia uvedená v objednávke odberateľa" oninput="updateInvoice()">
                 </div>
 
                 <div class="form-grid-3">
@@ -1120,7 +1120,7 @@
                 </table>
 
                 <div id="xmlInfo" role="status" aria-live="polite" style="border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;padding:12px;border-radius:8px;margin:15px 0;font-size:12px;line-height:1.55">
-                    XML export v 1. etape podporuje domáce faktúry v EUR. Pre Peppol identifikáciu sa používajú DIČ dodávateľa a odberateľa.
+                    XML export v 1. etape podporuje bežné tuzemské faktúry v EUR. DIČ sa používa na Peppol identifikáciu; pri kategórii O sa nesmie uvádzať IČ DPH dodávateľa ani odberateľa.
                 </div>
                 <div id="validationErrors" role="alert" aria-live="polite" style="display:none;border:1px solid #fca5a5;background:#fef2f2;color:#991b1b;padding:12px;border-radius:8px;margin:15px 0;white-space:pre-line"></div>
                 
@@ -1697,12 +1697,21 @@
             return match ? { postal: match[1].replace(/(\d{3})(\d{2})/, '$1 $2'), city: match[2].trim() } : { postal: '', city: raw };
         }
 
-        function xmlParty({ prefix, name, street, city, dic, vatId, seller }) {
+        function xmlParty({ name, street, city, dic, vatId, ico, seller, includeVatId }) {
             const endpoint = val(dic);
             const vat = val(vatId).replace(/\s/g, '').toUpperCase();
+            const companyNumber = val(ico).replace(/\s/g, '');
             const address = splitPostalCity(val(city));
+            const partyType = seller ? 'AccountingSupplierParty' : 'AccountingCustomerParty';
+            const taxRegistration = includeVatId && vat
+                ? `<cac:PartyTaxScheme><cbc:CompanyID>${xmlEscape(vat)}</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>`
+                : '';
+            const legalCompanyId = companyNumber
+                ? `<cbc:CompanyID>${xmlEscape(companyNumber)}</cbc:CompanyID>`
+                : '';
+
             return `
-    <cac:${seller ? 'AccountingSupplierParty' : 'AccountingCustomerParty'}>
+    <cac:${partyType}>
       <cac:Party>
         <cbc:EndpointID schemeID="0245">${xmlEscape(endpoint)}</cbc:EndpointID>
         <cac:PartyName><cbc:Name>${xmlEscape(val(name))}</cbc:Name></cac:PartyName>
@@ -1712,10 +1721,13 @@
           <cbc:CityName>${xmlEscape(address.city)}</cbc:CityName>
           <cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country>
         </cac:PostalAddress>
-        ${seller && vat ? `<cac:PartyTaxScheme><cbc:CompanyID>${xmlEscape(vat)}</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>` : ''}
-        <cac:PartyLegalEntity><cbc:RegistrationName>${xmlEscape(val(name))}</cbc:RegistrationName></cac:PartyLegalEntity>
+        ${taxRegistration}
+        <cac:PartyLegalEntity>
+          <cbc:RegistrationName>${xmlEscape(val(name))}</cbc:RegistrationName>
+          ${legalCompanyId}
+        </cac:PartyLegalEntity>
       </cac:Party>
-    </cac:${seller ? 'AccountingSupplierParty' : 'AccountingCustomerParty'}>`;
+    </cac:${partyType}>`;
         }
 
         function validSlovakDic(value) {
@@ -1767,7 +1779,7 @@
         <cbc:Name>${xmlEscape(row.item.name)}</cbc:Name>
         <cac:ClassifiedTaxCategory>
           <cbc:ID>${category}</cbc:ID>
-          ${nonVat ? '<cbc:Percent>0</cbc:Percent><cbc:TaxExemptionReasonCode>VATEX-EU-O</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>Dodávateľ nie je platiteľom DPH.</cbc:TaxExemptionReason>' : `<cbc:Percent>${rate}</cbc:Percent>`}
+          ${nonVat ? '<cbc:Percent>0</cbc:Percent><cbc:TaxExemptionReasonCode>VATEX-EU-O</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>Plnenie nepodlieha DPH.</cbc:TaxExemptionReason>' : `<cbc:Percent>${rate}</cbc:Percent>`}
           <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
         </cac:ClassifiedTaxCategory>
       </cac:Item>
@@ -1788,13 +1800,22 @@
         <cac:TaxCategory>
           <cbc:ID>${group.category}</cbc:ID>
           <cbc:Percent>${group.rate}</cbc:Percent>
-          ${nonVat ? '<cbc:TaxExemptionReasonCode>VATEX-EU-O</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>Dodávateľ nie je platiteľom DPH.</cbc:TaxExemptionReason>' : ''}
+          ${nonVat ? '<cbc:TaxExemptionReasonCode>VATEX-EU-O</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>Plnenie nepodlieha DPH.</cbc:TaxExemptionReason>' : ''}
           <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
         </cac:TaxCategory>
       </cac:TaxSubtotal>`).join('');
 
-            const paymentMeans = val('paymentMethod') === 'Bankový prevod' && val('supIban')
-                ? `<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>${xmlEscape(val('supIban').replace(/\s/g, '').toUpperCase())}</cbc:ID>${val('supSwift') ? `<cac:FinancialInstitutionBranch><cbc:ID>${xmlEscape(val('supSwift').toUpperCase())}</cbc:ID></cac:FinancialInstitutionBranch>` : ''}</cac:PayeeFinancialAccount></cac:PaymentMeans>`
+            const paymentMethodCode = {
+                'Bankový prevod': '30',
+                'Hotovosť': '10',
+                'Platobná karta': '48'
+            }[val('paymentMethod')];
+            const paymentAccount = val('paymentMethod') === 'Bankový prevod' && val('supIban')
+                ? `<cac:PayeeFinancialAccount><cbc:ID>${xmlEscape(val('supIban').replace(/\s/g, '').toUpperCase())}</cbc:ID>${val('supSwift') ? `<cac:FinancialInstitutionBranch><cbc:ID>${xmlEscape(val('supSwift').toUpperCase())}</cbc:ID></cac:FinancialInstitutionBranch>` : ''}</cac:PayeeFinancialAccount>`
+                : '';
+            const paymentId = val('invVS') ? `<cbc:PaymentID>VS ${xmlEscape(val('invVS'))}</cbc:PaymentID>` : '';
+            const paymentMeans = paymentMethodCode
+                ? `<cac:PaymentMeans><cbc:PaymentMeansCode>${paymentMethodCode}</cbc:PaymentMeansCode>${paymentId}${paymentAccount}</cac:PaymentMeans>`
                 : '';
             const note = val('invNote') ? `<cbc:Note>${xmlEscape(val('invNote'))}</cbc:Note>` : '';
             const orderReference = val('orderRef') ? `<cac:OrderReference><cbc:ID>${xmlEscape(val('orderRef'))}</cbc:ID></cac:OrderReference>` : '';
@@ -1813,8 +1834,8 @@
   <cbc:DocumentCurrencyCode>${currency}</cbc:DocumentCurrencyCode>
   ${val('buyerRef') ? `<cbc:BuyerReference>${xmlEscape(val('buyerRef'))}</cbc:BuyerReference>` : ''}
   ${orderReference}
-  ${xmlParty({ prefix: 'sup', name: 'supName', street: 'supStreet', city: 'supCity', dic: 'supDic', vatId: 'supIcdph', seller: true })}
-  ${xmlParty({ prefix: 'cust', name: 'custName', street: 'custStreet', city: 'custCity', dic: 'custDic', vatId: 'custIcdph', seller: false })}
+  ${xmlParty({ name: 'supName', street: 'supStreet', city: 'supCity', dic: 'supDic', vatId: 'supIcdph', ico: 'supIco', seller: true, includeVatId: c.payer })}
+  ${xmlParty({ name: 'custName', street: 'custStreet', city: 'custCity', dic: 'custDic', vatId: 'custIcdph', ico: 'custIco', seller: false, includeVatId: c.payer })}
   <cac:Delivery><cbc:ActualDeliveryDate>${xmlEscape(val('dateSupply'))}</cbc:ActualDeliveryDate></cac:Delivery>
   ${paymentMeans}
   <cac:TaxTotal>
@@ -1854,7 +1875,7 @@
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             const el = $('validationErrors');
-            if (el) { el.textContent = 'XML súbor bol vytvorený. Pred produkčným použitím ho ešte overte v oficiálnom Peppol validátore a podľa slovenských PASR pravidiel.'; el.style.display = 'block'; el.style.borderColor = '#93c5fd'; el.style.background = '#eff6ff'; el.style.color = '#1e40af'; }
+            if (el) { el.textContent = 'XML súbor bol vytvorený. Nejde o odoslanie faktúry. Pred produkčným použitím ho overte v Peppol validátore a podľa slovenských PASR pravidiel.'; el.style.display = 'block'; el.style.borderColor = '#93c5fd'; el.style.background = '#eff6ff'; el.style.color = '#1e40af'; }
         }
 
         function printInvoice() {
