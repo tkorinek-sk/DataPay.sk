@@ -832,48 +832,22 @@ const startButton = document.getElementById('startQuiz');
 const nextButton = document.getElementById('nextQuestion');
 const restartButton = document.getElementById('restartQuiz');
 
-function getTodayDate() {
-    const now = new Date();
-
-    return now.getFullYear() + '-' +
-        String(now.getMonth() + 1).padStart(2, '0') + '-' +
-        String(now.getDate()).padStart(2, '0');
-}
-
-function shuffleArray(array) {
-    const shuffled = [...array];
-
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [shuffled[i], shuffled[j]] =
-            [shuffled[j], shuffled[i]];
-    }
-
-    return shuffled;
-}
 
 function getQuizWords() {
+    // Vyberieme prvých päť lekcií.
+    // Dátumy lekcií sa pri teste vôbec nekontrolujú.
     const lessons = Array.from(
         document.querySelectorAll('details.lesson')
     ).slice(0, 5);
 
-    const today = getTodayDate();
-
-    // Test bude dostupný až po dátume všetkých piatich lekcií.
-    if (
-        lessons.length < 5 ||
-        lessons.some(lesson => lesson.dataset.date > today)
-    ) {
-        return null;
+    if (lessons.length < 5) {
+        return [];
     }
 
     const words = [];
 
     lessons.forEach(lesson => {
-
         lesson.querySelectorAll('.word').forEach(element => {
-
             const parts = element.textContent
                 .split(' - ')
                 .map(part => part.trim());
@@ -885,33 +859,21 @@ function getQuizWords() {
                     slovak: parts.slice(2).join(' - ')
                 });
             }
-
         });
-
     });
 
     return words;
 }
 
-// Kontrola dostupnosti testu
-
+// Test je vždy dostupný.
 function checkQuizAvailability() {
     const words = getQuizWords();
     const availability = document.getElementById('quizAvailability');
 
-    if (!words) {
-        startButton.disabled = true;
-
-        availability.textContent =
-            'Test bude dostupný po sprístupnení všetkých piatich lekcií.';
-
-        return;
-    }
-
-    startButton.disabled = false;
+    startButton.disabled = words.length < 4;
 
     availability.textContent =
-        'Pripravených ' + words.length + ' otázok. Veľa šťastia!';
+        words.length + ' otázok pripravených. Test môžeš spustiť kedykoľvek!';
 }
 
 // Spustenie testu
