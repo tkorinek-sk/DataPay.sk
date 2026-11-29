@@ -75,6 +75,24 @@ summary{
 </style>
 
 </head>
+    <script>
+function updateStats() {
+
+    const lessons = document.querySelectorAll(
+        'details:not(:first-of-type) summary'
+    );
+
+    const words = document.querySelectorAll('.word');
+
+    document.getElementById('lessonCount').textContent =
+        lessons.length;
+
+    document.getElementById('wordCount').textContent =
+        words.length;
+}
+
+updateStats();
+</script>
 <body>
 <div class="stats">
     <div class="stat">
