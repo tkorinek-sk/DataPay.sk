@@ -31,11 +31,68 @@ summary{
     padding:4px 0;
     border-bottom:1px solid #eee;
 }
+    .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 26px;
+    color: #052c64;
+}
+
+.stat small {
+    color: #777;
+}
+
+@media(max-width:500px) {
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px;
+        gap: 8px;
+    }
+}
 </style>
 
 </head>
 <body>
+<div class="stats">
+    <div class="stat">
+        <span class="stat-icon">📚</span>
+        <div>
+            <strong id="lessonCount">0</strong>
+            <small>Počet lekcií</small>
+        </div>
+    </div>
 
+    <div class="stat">
+        <span class="stat-icon">🔤</span>
+        <div>
+            <strong id="wordCount">0</strong>
+            <small>Počet slovíčok</small>
+        </div>
+    </div>
+</div>
 <details>
 <summary>🧠 Lekcia 0 - Ťahák gramatiky</summary>
 
