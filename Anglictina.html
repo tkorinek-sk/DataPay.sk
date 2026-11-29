@@ -1,37 +1,42 @@
+```html
 <!DOCTYPE html>
 <html lang="sk">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Angličtina A1-A2</title>
 
 <style>
-body{
+body {
     font-family: Arial, sans-serif;
     max-width: 1000px;
     margin: auto;
     padding: 20px;
-    background:#f5f5f5;
+    background: #f5f5f5;
 }
 
-details{
-    background:white;
-    margin-bottom:10px;
-    border-radius:8px;
-    padding:10px;
-    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+details {
+    background: white;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-summary{
-    font-size:20px;
-    font-weight:bold;
-    cursor:pointer;
+summary {
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.word{
-    padding:4px 0;
-    border-bottom:1px solid #eee;
+.word {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
 }
-    .stats {
+
+/* Štatistika */
+
+.stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
@@ -62,7 +67,23 @@ summary{
     color: #777;
 }
 
-@media(max-width:500px) {
+/* Gramatika - stĺpce */
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.column h3 {
+    color: #052c64;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
     .stats {
         gap: 8px;
     }
@@ -71,35 +92,37 @@ summary{
         padding: 12px;
         gap: 8px;
     }
+
+    .stat-icon {
+        font-size: 24px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    summary {
+        font-size: 17px;
+    }
 }
 </style>
-
 </head>
-    <script>
-function updateStats() {
 
-    const lessons = document.querySelectorAll(
-        'details:not(:first-of-type) summary'
-    );
-
-    const words = document.querySelectorAll('.word');
-
-    document.getElementById('lessonCount').textContent =
-        lessons.length;
-
-    document.getElementById('wordCount').textContent =
-        words.length;
-}
-
-updateStats();
-</script>
 <body>
+
+<!-- ŠTATISTIKA -->
+
 <div class="stats">
+
     <div class="stat">
         <span class="stat-icon">📚</span>
         <div>
             <strong id="lessonCount">0</strong>
-            <small>Počet lekcií</small>
+            <small>Prejdené lekcie</small>
         </div>
     </div>
 
@@ -107,10 +130,14 @@ updateStats();
         <span class="stat-icon">🔤</span>
         <div>
             <strong id="wordCount">0</strong>
-            <small>Počet slovíčok</small>
+            <small>Prejdené slovíčka</small>
         </div>
     </div>
+
 </div>
+
+<!-- LEKCIA 0 - GRAMATIKA -->
+
 <details>
 <summary>🧠 Lekcia 0 - Ťahák gramatiky</summary>
 
@@ -182,10 +209,13 @@ updateStats();
 </div>
 
 </div>
-
 </details>
-<details>
-<summary>📚 Lekcia 1 - Rodina a ľudia - 29.11.2026 </summary>
+
+
+<!-- LEKCIA 1 -->
+
+<details class="lesson" data-date="2026-11-29">
+<summary>📚 Lekcia 1 - Rodina a ľudia - 29.11.2026</summary>
 
 <div class="word">man - men - muž</div>
 <div class="word">woman - wuman - žena</div>
@@ -206,9 +236,11 @@ updateStats();
 </details>
 
 
+<!-- LEKCIA 2 -->
 
-<details>
-<summary>📚 Lekcia 2 - Ľudia a rodina - 1.12.2026</summary>
+<details class="lesson" data-date="2026-12-01">
+<summary>📚 Lekcia 2 - Dom a domácnosť - 1.12.2026</summary>
+
 <div class="word">house - haus - dom</div>
 <div class="word">home - houm - domov</div>
 <div class="word">room - rúm - izba</div>
@@ -224,9 +256,13 @@ updateStats();
 <div class="word">key - kí - kľúč</div>
 <div class="word">garage - garáž - garáž</div>
 <div class="word">chair - čér - stolička</div>
+
 </details>
 
-    <details>
+
+<!-- LEKCIA 3 -->
+
+<details class="lesson" data-date="2026-11-30">
 <summary>📚 Lekcia 3 - Čísla - 30.11.2026</summary>
 
 <div class="word">zero - zírou - nula</div>
@@ -235,7 +271,7 @@ updateStats();
 <div class="word">three - thrí - tri</div>
 <div class="word">four - fór - štyri</div>
 <div class="word">five - fajv - päť</div>
-<div class="word">six - sिक्स - šesť</div>
+<div class="word">six - siks - šesť</div>
 <div class="word">seven - sevn - sedem</div>
 <div class="word">eight - ejt - osem</div>
 <div class="word">nine - najn - deväť</div>
@@ -254,6 +290,49 @@ updateStats();
 <div class="word">hundred - handrid - sto</div>
 <div class="word">thousand - thauzend - tisíc</div>
 <div class="word">million - miljen - milión</div>
+
 </details>
+
+
+<!-- AUTOMATICKÉ POČÍTANIE PODĽA DÁTUMU -->
+
+<script>
+
+function updateStats() {
+
+    // Aktuálny lokálny dátum vo formáte YYYY-MM-DD
+    const now = new Date();
+
+    const today =
+        now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+
+    // Vyberieme iba lekcie, ktoré už mali svoj dátum
+    const completedLessons = Array.from(
+        document.querySelectorAll('details.lesson')
+    ).filter(lesson => lesson.dataset.date <= today);
+
+    // Spočítame slovíčka iba v prejdených lekciách
+    let totalWords = 0;
+
+    completedLessons.forEach(lesson => {
+        totalWords += lesson.querySelectorAll('.word').length;
+    });
+
+    // Aktualizácia štatistiky
+    document.getElementById('lessonCount').textContent =
+        completedLessons.length;
+
+    document.getElementById('wordCount').textContent =
+        totalWords;
+}
+
+// Spustenie po načítaní stránky
+document.addEventListener('DOMContentLoaded', updateStats);
+
+</script>
+
 </body>
 </html>
+```
