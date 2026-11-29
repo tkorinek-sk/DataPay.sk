@@ -224,6 +224,132 @@ summary {
         animation: none;
     }
 }
+
+    
+/* ZÁVEREČNÝ TEST */
+
+.quiz-section {
+    background: white;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.quiz-section h2 {
+    color: #052c64;
+    margin-top: 0;
+}
+
+.quiz-description {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.quiz-button {
+    background: #052c64;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.quiz-button:hover {
+    background: #08458f;
+}
+
+.quiz-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quiz-progress {
+    height: 9px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 15px 0 20px;
+    overflow: hidden;
+}
+
+.quiz-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #2b83d5;
+    transition: width 0.3s;
+}
+
+.quiz-question {
+    font-size: 23px;
+    font-weight: bold;
+    color: #052c64;
+    margin: 20px 0;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f5f7fa;
+    border: 2px solid #e5e9ef;
+    padding: 13px;
+    margin: 9px 0;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.quiz-option:hover:not(:disabled) {
+    background: #eaf2ff;
+    border-color: #2b83d5;
+}
+
+.quiz-option.correct {
+    background: #e3f7e8;
+    border-color: #28a745;
+}
+
+.quiz-option.wrong {
+    background: #fde8e8;
+    border-color: #dc3545;
+}
+
+.quiz-feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.quiz-result strong {
+    display: block;
+    color: #052c64;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.quiz-small {
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .quiz-section {
+        padding: 15px;
+    }
+
+    .quiz-question {
+        font-size: 20px;
+    }
+}
+
 </style>
 </head>
 
@@ -480,6 +606,72 @@ summary {
 
 </details>
 
+<!-- ZÁVEREČNÝ TEST -->
+
+<section class="quiz-section" id="finalQuiz">
+
+    <h2>🎓 Záverečný test – Lekcie 1 až 5</h2>
+
+    <p class="quiz-description">
+        Otestuj si, koľko anglických slovíčok si sa naučil.
+        Čaká ťa 85 otázok z piatich lekcií.
+    </p>
+
+    <div id="quizIntro">
+
+        <p>📝 Každá otázka má štyri možnosti a iba jednu správnu odpoveď.</p>
+        <p>🎯 Cieľom je dosiahnuť čo najlepší výsledok.</p>
+        <p>🔀 Otázky aj odpovede sa pri každom teste premiešajú.</p>
+
+        <button class="quiz-button" id="startQuiz">
+            Začať test
+        </button>
+
+        <p class="quiz-small" id="quizAvailability"></p>
+
+    </div>
+
+    <div id="quizGame" hidden>
+
+        <div>
+            Otázka <strong id="questionNumber">1</strong>
+            z <strong id="questionTotal">85</strong>
+        </div>
+
+        <div class="quiz-progress">
+            <div class="quiz-progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="quiz-question" id="questionText"></div>
+
+        <div id="answerOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback"></div>
+
+        <button class="quiz-button" id="nextQuestion" hidden>
+            Ďalšia otázka
+        </button>
+
+    </div>
+
+    <div id="quizResult" class="quiz-result" hidden>
+
+        <h2>🏆 Test dokončený!</h2>
+
+        <strong id="finalPercentage">0 %</strong>
+
+        <p id="finalScore"></p>
+
+        <h3 id="finalMessage"></h3>
+
+        <button class="quiz-button" id="restartQuiz">
+            Zopakovať test
+        </button>
+
+    </div>
+
+</section>
+
 
     </main>
 
@@ -522,6 +714,292 @@ function updateStats() {
 
 // Spustenie po načítaní stránky
 document.addEventListener('DOMContentLoaded', updateStats);
+
+// ZÁVEREČNÝ TEST Z PRVÝCH PIATICH LEKCIÍ
+
+let quizQuestions = [];
+let currentQuestion = 0;
+let correctAnswers = 0;
+let answered = false;
+
+const startButton = document.getElementById('startQuiz');
+const nextButton = document.getElementById('nextQuestion');
+const restartButton = document.getElementById('restartQuiz');
+
+function getTodayDate() {
+    const now = new Date();
+
+    return now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+}
+
+function shuffleArray(array) {
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[j]] =
+            [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+}
+
+function getQuizWords() {
+    const lessons = Array.from(
+        document.querySelectorAll('details.lesson')
+    ).slice(0, 5);
+
+    const today = getTodayDate();
+
+    // Test bude dostupný až po dátume všetkých piatich lekcií.
+    if (
+        lessons.length < 5 ||
+        lessons.some(lesson => lesson.dataset.date > today)
+    ) {
+        return null;
+    }
+
+    const words = [];
+
+    lessons.forEach(lesson => {
+
+        lesson.querySelectorAll('.word').forEach(element => {
+
+            const parts = element.textContent
+                .split(' - ')
+                .map(part => part.trim());
+
+            if (parts.length >= 3) {
+                words.push({
+                    english: parts[0],
+                    pronunciation: parts[1],
+                    slovak: parts.slice(2).join(' - ')
+                });
+            }
+
+        });
+
+    });
+
+    return words;
+}
+
+// Kontrola dostupnosti testu
+
+function checkQuizAvailability() {
+    const words = getQuizWords();
+    const availability = document.getElementById('quizAvailability');
+
+    if (!words) {
+        startButton.disabled = true;
+
+        availability.textContent =
+            'Test bude dostupný po sprístupnení všetkých piatich lekcií.';
+
+        return;
+    }
+
+    startButton.disabled = false;
+
+    availability.textContent =
+        'Pripravených ' + words.length + ' otázok. Veľa šťastia!';
+}
+
+// Spustenie testu
+
+function startQuiz() {
+    const words = getQuizWords();
+
+    if (!words || words.length < 4) {
+        return;
+    }
+
+    quizQuestions = shuffleArray(words);
+
+    currentQuestion = 0;
+    correctAnswers = 0;
+
+    document.getElementById('quizIntro').hidden = true;
+    document.getElementById('quizResult').hidden = true;
+    document.getElementById('quizGame').hidden = false;
+
+    document.getElementById('questionTotal').textContent =
+        quizQuestions.length;
+
+    showQuestion();
+}
+
+// Zobrazenie otázky
+
+function showQuestion() {
+    answered = false;
+
+    const question = quizQuestions[currentQuestion];
+
+    document.getElementById('questionNumber').textContent =
+        currentQuestion + 1;
+
+    document.getElementById('questionText').textContent =
+        'Ako sa povie po anglicky: ' + question.slovak + '?';
+
+    document.getElementById('quizFeedback').textContent = '';
+
+    nextButton.hidden = true;
+
+    const progress =
+        (currentQuestion / quizQuestions.length) * 100;
+
+    document.getElementById('progressBar').style.width =
+        progress + '%';
+
+    // Vyberieme tri nesprávne odpovede.
+    const wrongAnswers = shuffleArray(
+        quizQuestions.filter(
+            word => word.english !== question.english
+        )
+    ).slice(0, 3);
+
+    // Správna odpoveď + tri nesprávne.
+    const options = shuffleArray([
+        question,
+        ...wrongAnswers
+    ]);
+
+    const container = document.getElementById('answerOptions');
+
+    container.innerHTML = '';
+
+    options.forEach(option => {
+
+        const button = document.createElement('button');
+
+        button.className = 'quiz-option';
+        button.textContent = option.english;
+
+        button.addEventListener('click', () => {
+            checkAnswer(button, option, question);
+        });
+
+        container.appendChild(button);
+
+    });
+}
+
+// Kontrola odpovede
+
+function checkAnswer(selectedButton, selected, correct) {
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+    const buttons = document.querySelectorAll('.quiz-option');
+
+    buttons.forEach(button => {
+        button.disabled = true;
+
+        if (button.textContent === correct.english) {
+            button.classList.add('correct');
+        }
+    });
+
+    if (selected.english === correct.english) {
+
+        correctAnswers++;
+
+        document.getElementById('quizFeedback').textContent =
+            '✓ Správne! Výborne!';
+
+        document.getElementById('quizFeedback').style.color =
+            '#218838';
+
+    } else {
+
+        selectedButton.classList.add('wrong');
+
+        document.getElementById('quizFeedback').textContent =
+            '✗ Nesprávne. Správna odpoveď je: ' +
+            correct.english;
+
+        document.getElementById('quizFeedback').style.color =
+            '#dc3545';
+    }
+
+    nextButton.hidden = false;
+
+    nextButton.textContent =
+        currentQuestion === quizQuestions.length - 1
+            ? 'Zobraziť výsledok'
+            : 'Ďalšia otázka';
+}
+
+// Ďalšia otázka
+
+function nextQuizQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < quizQuestions.length) {
+        showQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+// Výsledok testu
+
+function finishQuiz() {
+    document.getElementById('quizGame').hidden = true;
+    document.getElementById('quizResult').hidden = false;
+
+    document.getElementById('progressBar').style.width = '100%';
+
+    const percentage = Math.round(
+        (correctAnswers / quizQuestions.length) * 100
+    );
+
+    document.getElementById('finalPercentage').textContent =
+        percentage + ' %';
+
+    document.getElementById('finalScore').textContent =
+        'Správne odpovede: ' + correctAnswers +
+        ' z ' + quizQuestions.length;
+
+    let message;
+
+    if (percentage >= 90) {
+        message = '🏆 Fantastický výsledok! Angličtina ti ide výborne!';
+    } else if (percentage >= 75) {
+        message = '👏 Veľmi dobre! Ešte trochu precvičovania a budeš perfektný!';
+    } else if (percentage >= 60) {
+        message = '👍 Dobrý začiatok! Skús si zopakovať niektoré slovíčka.';
+    } else {
+        message = '💪 Nevzdávaj sa! Vráť sa k lekciám a skús test znova.';
+    }
+
+    document.getElementById('finalMessage').textContent =
+        message;
+}
+
+// Udalosti tlačidiel
+
+startButton.addEventListener('click', startQuiz);
+
+nextButton.addEventListener('click', nextQuizQuestion);
+
+restartButton.addEventListener('click', () => {
+    document.getElementById('quizResult').hidden = true;
+    document.getElementById('quizIntro').hidden = false;
+
+    checkQuizAvailability();
+});
+
+// Kontrola dostupnosti pri načítaní stránky
+
+checkQuizAvailability();
 
 </script>
 
