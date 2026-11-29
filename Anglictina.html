@@ -1,4 +1,4 @@
-Piškótka sa učí po Anglicky !!!
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -9,11 +9,86 @@ Piškótka sa učí po Anglicky !!!
 <style>
 body {
     font-family: Arial, sans-serif;
-    max-width: 1000px;
+    max-width: 1200px;
     margin: auto;
     padding: 20px;
     background: #f5f5f5;
 }
+
+/* HLAVNÉ ROZLOŽENIE */
+
+.learning-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.learning-content {
+    min-width: 0;
+}
+
+/* MOTIVAČNÁ POSTAVIČKA */
+
+.mascot {
+    position: sticky;
+    top: 30px;
+    text-align: center;
+    padding: 20px 10px;
+    background: linear-gradient(180deg, #ffffff, #eaf2ff);
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.mascot-character {
+    font-size: 105px;
+    display: inline-block;
+    animation: mascotFloat 3s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+@keyframes mascotFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+.mascot-message {
+    color: #052c64;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 12px;
+    animation: messagePulse 3s ease-in-out infinite;
+}
+
+@keyframes messagePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+}
+
+.mascot-subtitle {
+    color: #777;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.mascot-stars {
+    color: #f5b400;
+    font-size: 22px;
+    letter-spacing: 12px;
+    animation: stars 2s ease-in-out infinite;
+}
+
+@keyframes stars {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* LEKCIE */
 
 details {
     background: white;
@@ -34,7 +109,7 @@ summary {
     border-bottom: 1px solid #eee;
 }
 
-/* Štatistika */
+/* ŠTATISTIKA */
 
 .stats {
     display: grid;
@@ -67,7 +142,7 @@ summary {
     color: #777;
 }
 
-/* Gramatika - stĺpce */
+/* GRAMATIKA - STĹPCE */
 
 .columns {
     display: grid;
@@ -79,9 +154,39 @@ summary {
     color: #052c64;
 }
 
+/* MOBILNÉ ZARIADENIA */
+
 @media(max-width: 600px) {
     body {
         padding: 12px;
+    }
+
+    .learning-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .mascot {
+        position: relative;
+        top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .mascot-character {
+        font-size: 65px;
+    }
+
+    .mascot-message {
+        font-size: 16px;
+        margin-top: 0;
+    }
+
+    .mascot-stars {
+        display: none;
     }
 
     .stats {
@@ -109,189 +214,233 @@ summary {
         font-size: 17px;
     }
 }
+
+/* REŠPEKTOVANIE NASTAVENIA OBMEDZENIA POHYBU */
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-character,
+    .mascot-message,
+    .mascot-stars {
+        animation: none;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<!-- ŠTATISTIKA -->
+<div class="learning-layout">
 
-<div class="stats">
+    <!-- MOTIVAČNÁ POSTAVIČKA -->
 
-    <div class="stat">
-        <span class="stat-icon">📚</span>
+    <aside class="mascot">
+
         <div>
-            <strong id="lessonCount">0</strong>
-            <small>Prejdené lekcie</small>
+            <div class="mascot-stars">✦ ✧ ✦</div>
+
+            <div class="mascot-character">
+                🧑‍🎓
+            </div>
+
+            <div class="mascot-message">
+                You can do it!
+            </div>
+
+            <div class="mascot-subtitle">
+                Every word counts!
+            </div>
         </div>
-    </div>
 
-    <div class="stat">
-        <span class="stat-icon">🔤</span>
-        <div>
-            <strong id="wordCount">0</strong>
-            <small>Prejdené slovíčka</small>
+    </aside>
+
+
+    <!-- HLAVNÝ OBSAH -->
+
+    <main class="learning-content">
+
+        <!-- ŠTATISTIKA -->
+
+        <div class="stats">
+
+            <div class="stat">
+                <span class="stat-icon">📚</span>
+                <div>
+                    <strong id="lessonCount">0</strong>
+                    <small>Prejdené lekcie</small>
+                </div>
+            </div>
+
+            <div class="stat">
+                <span class="stat-icon">🔤</span>
+                <div>
+                    <strong id="wordCount">0</strong>
+                    <small>Prejdené slovíčka</small>
+                </div>
+            </div>
+
         </div>
-    </div>
+
+
+        <!-- LEKCIA 0 - GRAMATIKA -->
+
+        <details>
+            <summary>🧠 Lekcia 0 - Ťahák gramatiky</summary>
+
+            <div class="columns">
+
+                <div class="column">
+                    <h3>Osobné zámená</h3>
+
+                    <div class="word">I - aj - ja</div>
+                    <div class="word">you - jú - ty, vy</div>
+                    <div class="word">he - hí - on</div>
+                    <div class="word">she - ší - ona</div>
+                    <div class="word">it - it - ono</div>
+                    <div class="word">we - wí - my</div>
+                    <div class="word">they - dej - oni</div>
+                </div>
+
+                <div class="column">
+                    <h3>To Be</h3>
+
+                    <div class="word">I am - aj em - ja som</div>
+                    <div class="word">You are - jú ár - ty si</div>
+                    <div class="word">He is - hí iz - on je</div>
+                    <div class="word">She is - ší iz - ona je</div>
+                    <div class="word">It is - it iz - ono je</div>
+                    <div class="word">We are - wí ár - my sme</div>
+                    <div class="word">They are - dej ár - oni sú</div>
+                </div>
+
+                <div class="column">
+                    <h3>To Have</h3>
+
+                    <div class="word">I have - aj hev - ja mám</div>
+                    <div class="word">You have - jú hev - ty máš</div>
+                    <div class="word">He has - hí hez - on má</div>
+                    <div class="word">She has - ší hez - ona má</div>
+                    <div class="word">It has - it hez - ono má</div>
+                    <div class="word">We have - wí hev - my máme</div>
+                    <div class="word">They have - dej hev - oni majú</div>
+                </div>
+
+                <div class="column">
+                    <h3>Otázky</h3>
+
+                    <div class="word">what - wot - čo</div>
+                    <div class="word">who - hú - kto</div>
+                    <div class="word">where - vér - kde</div>
+                    <div class="word">when - wen - kedy</div>
+                    <div class="word">why - waj - prečo</div>
+                    <div class="word">how - hau - ako</div>
+                </div>
+
+                <div class="column">
+                    <h3>Privlastňovanie</h3>
+
+                    <div class="word">my - maj - môj</div>
+                    <div class="word">your - jór - tvoj</div>
+                    <div class="word">his - hiz - jeho</div>
+                    <div class="word">her - hör - jej</div>
+                    <div class="word">our - aur - náš</div>
+                    <div class="word">their - dér - ich</div>
+
+                    <br>
+
+                    <h3>Ukazovanie</h3>
+
+                    <div class="word">this - dis - toto</div>
+                    <div class="word">that - dat - tamto</div>
+                </div>
+
+            </div>
+        </details>
+
+
+        <!-- LEKCIA 1 -->
+
+        <details class="lesson" data-date="2026-11-29">
+            <summary>📚 Lekcia 1 - Rodina a ľudia - 29.11.2026</summary>
+
+            <div class="word">man - men - muž</div>
+            <div class="word">woman - wuman - žena</div>
+            <div class="word">boy - boj - chlapec</div>
+            <div class="word">girl - gerl - dievča</div>
+            <div class="word">child - čajld - dieťa</div>
+            <div class="word">baby - bejbi - bábätko</div>
+            <div class="word">person - pörsn - osoba</div>
+            <div class="word">people - pípl - ľudia</div>
+            <div class="word">friend - frend - priateľ</div>
+            <div class="word">family - femili - rodina</div>
+            <div class="word">mother - mathr - mama</div>
+            <div class="word">father - faadr - otec</div>
+            <div class="word">brother - braðr - brat</div>
+            <div class="word">sister - sistər - sestra</div>
+            <div class="word">name - nejm - meno</div>
+
+        </details>
+
+
+        <!-- LEKCIA 2 -->
+
+        <details class="lesson" data-date="2026-12-01">
+            <summary>📚 Lekcia 2 - Dom a domácnosť - 1.12.2026</summary>
+
+            <div class="word">house - haus - dom</div>
+            <div class="word">home - houm - domov</div>
+            <div class="word">room - rúm - izba</div>
+            <div class="word">kitchen - kičin - kuchyňa</div>
+            <div class="word">bedroom - bedrúm - spálňa</div>
+            <div class="word">bathroom - bathrúm - kúpeľňa</div>
+            <div class="word">door - dór - dvere</div>
+            <div class="word">window - uindou - okno</div>
+            <div class="word">wall - wól - stena</div>
+            <div class="word">floor - flór - podlaha</div>
+            <div class="word">roof - rúf - strecha</div>
+            <div class="word">garden - gárdn - záhrada</div>
+            <div class="word">key - kí - kľúč</div>
+            <div class="word">garage - garáž - garáž</div>
+            <div class="word">chair - čér - stolička</div>
+
+        </details>
+
+
+        <!-- LEKCIA 3 -->
+
+        <details class="lesson" data-date="2026-11-30">
+            <summary>📚 Lekcia 3 - Čísla - 30.11.2026</summary>
+
+            <div class="word">zero - zírou - nula</div>
+            <div class="word">one - wan - jeden</div>
+            <div class="word">two - tú - dva</div>
+            <div class="word">three - thrí - tri</div>
+            <div class="word">four - fór - štyri</div>
+            <div class="word">five - fajv - päť</div>
+            <div class="word">six - siks - šesť</div>
+            <div class="word">seven - sevn - sedem</div>
+            <div class="word">eight - ejt - osem</div>
+            <div class="word">nine - najn - deväť</div>
+            <div class="word">ten - ten - desať</div>
+            <div class="word">eleven - ilevn - jedenásť</div>
+            <div class="word">twelve - twelv - dvanásť</div>
+            <div class="word">thirteen - thertín - trinásť</div>
+            <div class="word">twenty - twenti - dvadsať</div>
+            <div class="word">thirty - therti - tridsať</div>
+            <div class="word">forty - fórti - štyridsať</div>
+            <div class="word">fifty - fifti - päťdesiat</div>
+            <div class="word">sixty - siksti - šesťdesiat</div>
+            <div class="word">seventy - seventi - sedemdesiat</div>
+            <div class="word">eighty - ejti - osemdesiat</div>
+            <div class="word">ninety - najnti - deväťdesiat</div>
+            <div class="word">hundred - handrid - sto</div>
+            <div class="word">thousand - thauzend - tisíc</div>
+            <div class="word">million - miljen - milión</div>
+
+        </details>
+
+    </main>
 
 </div>
-
-<!-- LEKCIA 0 - GRAMATIKA -->
-
-<details>
-<summary>🧠 Lekcia 0 - Ťahák gramatiky</summary>
-
-<div class="columns">
-
-<div class="column">
-<h3>Osobné zámená</h3>
-
-<div class="word">I - aj - ja</div>
-<div class="word">you - jú - ty, vy</div>
-<div class="word">he - hí - on</div>
-<div class="word">she - ší - ona</div>
-<div class="word">it - it - ono</div>
-<div class="word">we - wí - my</div>
-<div class="word">they - dej - oni</div>
-</div>
-
-<div class="column">
-<h3>To Be</h3>
-
-<div class="word">I am - aj em - ja som</div>
-<div class="word">You are - jú ár - ty si</div>
-<div class="word">He is - hí iz - on je</div>
-<div class="word">She is - ší iz - ona je</div>
-<div class="word">It is - it iz - ono je</div>
-<div class="word">We are - wí ár - my sme</div>
-<div class="word">They are - dej ár - oni sú</div>
-</div>
-
-<div class="column">
-<h3>To Have</h3>
-
-<div class="word">I have - aj hev - ja mám</div>
-<div class="word">You have - jú hev - ty máš</div>
-<div class="word">He has - hí hez - on má</div>
-<div class="word">She has - ší hez - ona má</div>
-<div class="word">It has - it hez - ono má</div>
-<div class="word">We have - wí hev - my máme</div>
-<div class="word">They have - dej hev - oni majú</div>
-</div>
-
-<div class="column">
-<h3>Otázky</h3>
-
-<div class="word">what - wot - čo</div>
-<div class="word">who - hú - kto</div>
-<div class="word">where - vér - kde</div>
-<div class="word">when - wen - kedy</div>
-<div class="word">why - waj - prečo</div>
-<div class="word">how - hau - ako</div>
-</div>
-
-<div class="column">
-<h3>Privlastňovanie</h3>
-
-<div class="word">my - maj - môj</div>
-<div class="word">your - jór - tvoj</div>
-<div class="word">his - hiz - jeho</div>
-<div class="word">her - hör - jej</div>
-<div class="word">our - aur - náš</div>
-<div class="word">their - dér - ich</div>
-
-<br>
-
-<h3>Ukazovanie</h3>
-
-<div class="word">this - dis - toto</div>
-<div class="word">that - dat - tamto</div>
-</div>
-
-</div>
-</details>
-
-
-<!-- LEKCIA 1 -->
-
-<details class="lesson" data-date="2026-11-29">
-<summary>📚 Lekcia 1 - Rodina a ľudia - 29.11.2026</summary>
-
-<div class="word">man - men - muž</div>
-<div class="word">woman - wuman - žena</div>
-<div class="word">boy - boj - chlapec</div>
-<div class="word">girl - gerl - dievča</div>
-<div class="word">child - čajld - dieťa</div>
-<div class="word">baby - bejbi - bábätko</div>
-<div class="word">person - pörsn - osoba</div>
-<div class="word">people - pípl - ľudia</div>
-<div class="word">friend - frend - priateľ</div>
-<div class="word">family - femili - rodina</div>
-<div class="word">mother - mathr - mama</div>
-<div class="word">father - faadr - otec</div>
-<div class="word">brother - braðr - brat</div>
-<div class="word">sister - sistər - sestra</div>
-<div class="word">name - nejm - meno</div>
-
-</details>
-
-
-<!-- LEKCIA 2 -->
-
-<details class="lesson" data-date="2026-12-01">
-<summary>📚 Lekcia 2 - Dom a domácnosť - 1.12.2026</summary>
-
-<div class="word">house - haus - dom</div>
-<div class="word">home - houm - domov</div>
-<div class="word">room - rúm - izba</div>
-<div class="word">kitchen - kičin - kuchyňa</div>
-<div class="word">bedroom - bedrúm - spálňa</div>
-<div class="word">bathroom - bathrúm - kúpeľňa</div>
-<div class="word">door - dór - dvere</div>
-<div class="word">window - uindou - okno</div>
-<div class="word">wall - wól - stena</div>
-<div class="word">floor - flór - podlaha</div>
-<div class="word">roof - rúf - strecha</div>
-<div class="word">garden - gárdn - záhrada</div>
-<div class="word">key - kí - kľúč</div>
-<div class="word">garage - garáž - garáž</div>
-<div class="word">chair - čér - stolička</div>
-
-</details>
-
-
-<!-- LEKCIA 3 -->
-
-<details class="lesson" data-date="2026-11-30">
-<summary>📚 Lekcia 3 - Čísla - 30.11.2026</summary>
-
-<div class="word">zero - zírou - nula</div>
-<div class="word">one - wan - jeden</div>
-<div class="word">two - tú - dva</div>
-<div class="word">three - thrí - tri</div>
-<div class="word">four - fór - štyri</div>
-<div class="word">five - fajv - päť</div>
-<div class="word">six - siks - šesť</div>
-<div class="word">seven - sevn - sedem</div>
-<div class="word">eight - ejt - osem</div>
-<div class="word">nine - najn - deväť</div>
-<div class="word">ten - ten - desať</div>
-<div class="word">eleven - ilevn - jedenásť</div>
-<div class="word">twelve - twelv - dvanásť</div>
-<div class="word">thirteen - thertín - trinásť</div>
-<div class="word">twenty - twenti - dvadsať</div>
-<div class="word">thirty - therti - tridsať</div>
-<div class="word">forty - fórti - štyridsať</div>
-<div class="word">fifty - fifti - päťdesiat</div>
-<div class="word">sixty - siksti - šesťdesiat</div>
-<div class="word">seventy - seventi - sedemdesiat</div>
-<div class="word">eighty - ejti - osemdesiat</div>
-<div class="word">ninety - najnti - deväťdesiat</div>
-<div class="word">hundred - handrid - sto</div>
-<div class="word">thousand - thauzend - tisíc</div>
-<div class="word">million - miljen - milión</div>
-
-</details>
 
 
 <!-- AUTOMATICKÉ POČÍTANIE PODĽA DÁTUMU -->
@@ -335,4 +484,3 @@ document.addEventListener('DOMContentLoaded', updateStats);
 
 </body>
 </html>
-```
