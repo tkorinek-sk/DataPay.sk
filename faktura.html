@@ -628,7 +628,7 @@
     border-top: 2px solid var(--primary);
     margin-top: 8px;
     padding-top: 8px;
-    font-size: 15px;
+    font-size: 1špx;
     font-weight: 800;
     color: var(--primary);
 }
@@ -877,9 +877,6 @@
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Stiahnuť PDF
                 </button>
-                <button class="btn btn-outline" onclick="downloadUBLXML()" title="Exportovať štruktúrovanú e-faktúru v UBL 2.1">
-                    Stiahnuť XML
-                </button>
                 <button class="btn btn-accent" onclick="printInvoice()">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                     Vytlačiť
@@ -994,11 +991,6 @@
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Referencia odberateľa / osoba, ktorá objednala (pre XML)</label>
-                    <input type="text" id="buyerRef" class="form-control" placeholder="Napr. meno kontaktnej osoby alebo interná referencia" oninput="updateInvoice()">
-                </div>
-
                 <div class="form-grid-3">
                     <div class="form-group">
                         <label>Dátum vystavenia</label>
@@ -1087,8 +1079,8 @@
                     </div>
                 </div>
                 <div class="form-grid-3">
-                    <div class="form-group">
-                        <label>DIČ (potrebné aj pre XML export)</label>
+                    <div class="form-group advanced-only">
+                        <label>DIČ</label>
                         <input type="text" id="custDic" class="form-control" placeholder="2098765432" oninput="updateInvoice()">
                     </div>
                     <div class="form-group advanced-only">
@@ -1119,9 +1111,6 @@
                     </tbody>
                 </table>
 
-                <div id="xmlInfo" role="status" aria-live="polite" style="border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;padding:12px;border-radius:8px;margin:15px 0;font-size:12px;line-height:1.55">
-                    XML export v 1. etape podporuje domáce faktúry v EUR. Pre Peppol identifikáciu sa používajú DIČ dodávateľa a odberateľa.
-                </div>
                 <div id="validationErrors" role="alert" aria-live="polite" style="display:none;border:1px solid #fca5a5;background:#fef2f2;color:#991b1b;padding:12px;border-radius:8px;margin:15px 0;white-space:pre-line"></div>
                 
                 <div class="form-group" style="margin-top: 20px;">
@@ -1427,7 +1416,7 @@
             const rows = [];
 
             for (const item of itemsState) {
-                const base = round2(Number(item.qty) * Number(item.price) * (1 - Number(item.discount || 0) / 100));
+                const base = Number(item.qty) * Number(item.price) * (1 - Number(item.discount || 0) / 100);
                 const rate = taxable ? Number(item.vat) : 0;
                 groups.set(rate, (groups.get(rate) || 0) + base);
                 rows.push({ item, base, rate });
@@ -1626,12 +1615,6 @@
 
         function loadSampleData() {
             if ($('isDphPayer')) $('isDphPayer').checked = false;
-            if ($('taxMode')) $('taxMode').value = 'domestic';
-            if ($('currency')) $('currency').value = 'EUR';
-            if ($('eurRate')) $('eurRate').value = '1';
-            if ($('paymentMethod')) $('paymentMethod').value = 'Bankový prevod';
-            if ($('advance')) $('advance').value = '0';
-            if ($('paid')) $('paid').value = '0';
             if ($('supName')) $('supName').value = 'Vzorová firma s.r.o.';
             if ($('supStreet')) $('supStreet').value = 'Mlynské Nivy 10';
             if ($('supCity')) $('supCity').value = '821 09 Bratislava';
@@ -1642,12 +1625,11 @@
             if ($('custStreet')) $('custStreet').value = 'Vajnorská 45/A';
             if ($('custCity')) $('custCity').value = '831 04 Bratislava';
             if ($('custIco')) $('custIco').value = '35890123';
-            if ($('custDic')) $('custDic').value = '2020123457';
+            if ($('custDic')) $('custDic').value = '2020123456';
 
             if ($('invNumber')) $('invNumber').value = '20260012';
             if ($('invVS')) $('invVS').value = '20260012';
             if ($('invNote')) $('invNote').value = 'Fakturujeme Vám služby mzdového účtovníctva za mesiac Október 2026.';
-            if ($('buyerRef')) $('buyerRef').value = 'Vzorová objednávka';
 
             itemsState = [
                 { name: 'Spracovanie mzdovej agendy (15 zamestnancov)', qty: 1, price: 150.00, discount: 0, vat: 23 },
@@ -1662,199 +1644,11 @@
             if ($('isDphPayer')) $('isDphPayer').checked = false;
             ['supName', 'supStreet', 'supCity', 'supIco', 'supDic', 'supIcdph', 'supIban', 'supSwift',
              'custName', 'custStreet', 'custCity', 'custIco', 'custDic', 'custIcdph',
-             'invNumber', 'invVS', 'invNote', 'buyerRef', 'orderRef', 'registry', 'legalRef'].forEach(id => { if ($(id)) $(id).value = ''; });
-            if ($('taxMode')) $('taxMode').value = 'domestic';
-            if ($('currency')) $('currency').value = 'EUR';
-            if ($('eurRate')) $('eurRate').value = '1';
-            if ($('paymentMethod')) $('paymentMethod').value = 'Bankový prevod';
-            if ($('advance')) $('advance').value = '0';
-            if ($('paid')) $('paid').value = '0';
-            setDefaultDates();
+             'invNumber', 'invVS', 'invNote'].forEach(id => { if ($(id)) $(id).value = ''; });
 
             itemsState = [{ name: '', qty: 1, price: 0, discount: 0, vat: 23 }];
             renderItemsForm();
             updateInvoice();
-        }
-
-        // ---------------------------------------------------------
-        // XML UBL 2.1 / Peppol BIS Billing 3.0 – 1. etapa
-        // Podporované: domáce faktúry v EUR, sadzby 23/19/5 %,
-        // prípadne dodávateľ, ktorý nie je platiteľom DPH.
-        // ---------------------------------------------------------
-        function xmlEscape(value) {
-            return String(value ?? '').replace(/[&<>"']/g, ch => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
-            }[ch]));
-        }
-
-        function xmlAmount(value) {
-            return round2(value).toFixed(2);
-        }
-
-        function splitPostalCity(value) {
-            const raw = String(value || '').trim();
-            const match = raw.match(/^(\d{3}\s?\d{2})\s+(.+)$/);
-            return match ? { postal: match[1].replace(/(\d{3})(\d{2})/, '$1 $2'), city: match[2].trim() } : { postal: '', city: raw };
-        }
-
-        function xmlParty({ prefix, name, street, city, dic, vatId, seller }) {
-            const endpoint = val(dic);
-            const vat = val(vatId).replace(/\s/g, '').toUpperCase();
-            const address = splitPostalCity(val(city));
-            return `
-    <cac:${seller ? 'AccountingSupplierParty' : 'AccountingCustomerParty'}>
-      <cac:Party>
-        <cbc:EndpointID schemeID="0245">${xmlEscape(endpoint)}</cbc:EndpointID>
-        <cac:PartyName><cbc:Name>${xmlEscape(val(name))}</cbc:Name></cac:PartyName>
-        <cac:PostalAddress>
-          <cbc:StreetName>${xmlEscape(val(street))}</cbc:StreetName>
-          ${address.postal ? `<cbc:PostalZone>${xmlEscape(address.postal)}</cbc:PostalZone>` : ''}
-          <cbc:CityName>${xmlEscape(address.city)}</cbc:CityName>
-          <cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country>
-        </cac:PostalAddress>
-        ${seller && vat ? `<cac:PartyTaxScheme><cbc:CompanyID>${xmlEscape(vat)}</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>` : ''}
-        <cac:PartyLegalEntity><cbc:RegistrationName>${xmlEscape(val(name))}</cbc:RegistrationName></cac:PartyLegalEntity>
-      </cac:Party>
-    </cac:${seller ? 'AccountingSupplierParty' : 'AccountingCustomerParty'}>`;
-        }
-
-        function validSlovakDic(value) {
-            const clean = String(value || '').replace(/\s/g, '');
-            return /^\d{10}$/.test(clean) && Number(clean) % 11 === 0;
-        }
-
-        function validateXMLExport() {
-            const errors = [];
-            const c = calculate();
-            if (!validateInvoice(true)) errors.push('Najprv opravte základné chyby označené vo formulári.');
-            if ((val('currency') || 'EUR') !== 'EUR') errors.push('XML export v 1. etape podporuje iba menu EUR. PDF môžete naďalej vytvoriť aj v inej mene.');
-            if ((val('taxMode') || 'domestic') !== 'domestic') errors.push('Zvolený daňový režim bude podporovaný v ďalšej etape. XML zatiaľ exportujeme iba pre bežné tuzemské dodanie.');
-            if (num('advance') !== 0 || num('paid') !== 0) errors.push('Zálohy a čiastočné úhrady budú doplnené v ďalšej etape. Pre XML export nastavte obe hodnoty na 0.');
-            if (itemsState.some(x => Number(x.discount || 0) !== 0)) errors.push('Riadkové zľavy budú doplnené v ďalšej etape. Pre XML export odstráňte zľavy.');
-            if (!validSlovakDic(val('supDic'))) errors.push('DIČ dodávateľa musí mať 10 číslic a kontrolný súčet podľa schémy 0245 (deliteľnosť 11).');
-            if (!validSlovakDic(val('custDic'))) errors.push('DIČ odberateľa musí mať 10 číslic a kontrolný súčet podľa schémy 0245 (deliteľnosť 11).');
-            if (!val('buyerRef') && !val('orderRef')) errors.push('Pre Peppol XML vyplňte referenciu odberateľa alebo číslo objednávky.');
-            if (!/^\d{3}\s?\d{2}\s+.+$/.test(val('supCity'))) errors.push('Adresa dodávateľa musí obsahovať PSČ a mesto, napr. 811 01 Bratislava.');
-            if (!/^\d{3}\s?\d{2}\s+.+$/.test(val('custCity'))) errors.push('Adresa odberateľa musí obsahovať PSČ a mesto, napr. 811 01 Bratislava.');
-            if (c.payer && !/^SK\d{10}$/.test(val('supIcdph').replace(/\s/g, '').toUpperCase())) errors.push('IČ DPH dodávateľa musí mať formát SK + 10 číslic.');
-            if (c.payer && itemsState.some(x => ![5, 19, 23].includes(Number(x.vat)))) errors.push('Pri platiteľovi DPH nie je v 1. etape podporená nulová sadzba. Oslobodenia a osobitné nulové režimy doplníme v ďalšej etape.');
-            if (itemsState.some(x => Number(x.discount || 0) < 0 || Number(x.discount || 0) > 100)) errors.push('Zľava musí byť v rozsahu 0 až 100 %.');
-            if (itemsState.some(x => !Number.isFinite(Number(x.qty)) || Number(x.qty) <= 0 || !Number.isFinite(Number(x.price)) || Number(x.price) < 0)) errors.push('Množstvo a jednotková cena musia byť platné nezáporné čísla.');
-            if (c.payer && !val('supIcdph')) errors.push('Pri platiteľovi DPH chýba IČ DPH dodávateľa.');
-            return [...new Set(errors)];
-        }
-
-        function buildUBLInvoiceXML() {
-            const c = calculate();
-            const currency = 'EUR';
-            const nonVat = !c.payer;
-            const vatGroups = new Map();
-            const lines = c.rows.map((row, index) => {
-                const lineBase = round2(row.base);
-                const rate = nonVat ? 0 : Number(row.rate);
-                const category = nonVat ? 'O' : 'S';
-                const vat = nonVat ? 0 : rate;
-                const key = category + ':' + rate;
-                const group = vatGroups.get(key) || { category, rate, base: 0, tax: 0 };
-                group.base = round2(group.base + lineBase);
-                vatGroups.set(key, group);
-                return `
-    <cac:InvoiceLine>
-      <cbc:ID>${index + 1}</cbc:ID>
-      <cbc:InvoicedQuantity unitCode="C62">${Number(row.item.qty).toString()}</cbc:InvoicedQuantity>
-      <cbc:LineExtensionAmount currencyID="${currency}">${xmlAmount(lineBase)}</cbc:LineExtensionAmount>
-      <cac:Item>
-        <cbc:Name>${xmlEscape(row.item.name)}</cbc:Name>
-        <cac:ClassifiedTaxCategory>
-          <cbc:ID>${category}</cbc:ID>
-          ${nonVat ? '<cbc:Percent>0</cbc:Percent><cbc:TaxExemptionReasonCode>VATEX-EU-O</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>Dodávateľ nie je platiteľom DPH.</cbc:TaxExemptionReason>' : `<cbc:Percent>${rate}</cbc:Percent>`}
-          <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
-        </cac:ClassifiedTaxCategory>
-      </cac:Item>
-      <cac:Price><cbc:PriceAmount currencyID="${currency}">${xmlAmount(row.item.price)}</cbc:PriceAmount><cbc:BaseQuantity unitCode="C62">1</cbc:BaseQuantity></cac:Price>
-    </cac:InvoiceLine>`;
-            }).join('');
-
-            for (const group of vatGroups.values()) {
-                group.tax = nonVat ? 0 : round2(group.base * group.rate / 100);
-            }
-            const lineExtension = round2(c.rows.reduce((sum, row) => sum + round2(row.base), 0));
-            const taxTotal = round2([...vatGroups.values()].reduce((sum, group) => sum + group.tax, 0));
-            const payable = round2(lineExtension + taxTotal);
-            const taxSubtotals = [...vatGroups.values()].map(group => `
-      <cac:TaxSubtotal>
-        <cbc:TaxableAmount currencyID="${currency}">${xmlAmount(group.base)}</cbc:TaxableAmount>
-        <cbc:TaxAmount currencyID="${currency}">${xmlAmount(group.tax)}</cbc:TaxAmount>
-        <cac:TaxCategory>
-          <cbc:ID>${group.category}</cbc:ID>
-          <cbc:Percent>${group.rate}</cbc:Percent>
-          ${nonVat ? '<cbc:TaxExemptionReasonCode>VATEX-EU-O</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>Dodávateľ nie je platiteľom DPH.</cbc:TaxExemptionReason>' : ''}
-          <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
-        </cac:TaxCategory>
-      </cac:TaxSubtotal>`).join('');
-
-            const paymentMeans = val('paymentMethod') === 'Bankový prevod' && val('supIban')
-                ? `<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>${xmlEscape(val('supIban').replace(/\s/g, '').toUpperCase())}</cbc:ID>${val('supSwift') ? `<cac:FinancialInstitutionBranch><cbc:ID>${xmlEscape(val('supSwift').toUpperCase())}</cbc:ID></cac:FinancialInstitutionBranch>` : ''}</cac:PayeeFinancialAccount></cac:PaymentMeans>`
-                : '';
-            const note = val('invNote') ? `<cbc:Note>${xmlEscape(val('invNote'))}</cbc:Note>` : '';
-            const orderReference = val('orderRef') ? `<cac:OrderReference><cbc:ID>${xmlEscape(val('orderRef'))}</cbc:ID></cac:OrderReference>` : '';
-
-            return `<?xml version="1.0" encoding="UTF-8"?>
-<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
-         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
-         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
-  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
-  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
-  <cbc:ID>${xmlEscape(val('invNumber'))}</cbc:ID>
-  <cbc:IssueDate>${xmlEscape(val('dateIssue'))}</cbc:IssueDate>
-  <cbc:DueDate>${xmlEscape(val('dateDue'))}</cbc:DueDate>
-  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
-  ${note}
-  <cbc:DocumentCurrencyCode>${currency}</cbc:DocumentCurrencyCode>
-  ${val('buyerRef') ? `<cbc:BuyerReference>${xmlEscape(val('buyerRef'))}</cbc:BuyerReference>` : ''}
-  ${orderReference}
-  ${xmlParty({ prefix: 'sup', name: 'supName', street: 'supStreet', city: 'supCity', dic: 'supDic', vatId: 'supIcdph', seller: true })}
-  ${xmlParty({ prefix: 'cust', name: 'custName', street: 'custStreet', city: 'custCity', dic: 'custDic', vatId: 'custIcdph', seller: false })}
-  <cac:Delivery><cbc:ActualDeliveryDate>${xmlEscape(val('dateSupply'))}</cbc:ActualDeliveryDate></cac:Delivery>
-  ${paymentMeans}
-  <cac:TaxTotal>
-    <cbc:TaxAmount currencyID="${currency}">${xmlAmount(taxTotal)}</cbc:TaxAmount>
-    ${taxSubtotals}
-  </cac:TaxTotal>
-  <cac:LegalMonetaryTotal>
-    <cbc:LineExtensionAmount currencyID="${currency}">${xmlAmount(lineExtension)}</cbc:LineExtensionAmount>
-    <cbc:TaxExclusiveAmount currencyID="${currency}">${xmlAmount(lineExtension)}</cbc:TaxExclusiveAmount>
-    <cbc:TaxInclusiveAmount currencyID="${currency}">${xmlAmount(payable)}</cbc:TaxInclusiveAmount>
-    <cbc:PayableAmount currencyID="${currency}">${xmlAmount(payable)}</cbc:PayableAmount>
-  </cac:LegalMonetaryTotal>
-  ${lines}
-</Invoice>`;
-        }
-
-        function downloadUBLXML() {
-            const errors = validateXMLExport();
-            if (errors.length) {
-                const el = $('validationErrors');
-                if (el) {
-                    el.textContent = 'XML export zatiaľ nie je možné vytvoriť:\n• ' + errors.join('\n• ');
-                    el.style.display = 'block';
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                return;
-            }
-            const xml = buildUBLInvoiceXML();
-            const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            const safeNumber = (val('invNumber') || 'faktura').replace(/[^a-zA-Z0-9_-]/g, '_');
-            a.href = url;
-            a.download = `Faktura_${safeNumber}.xml`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            const el = $('validationErrors');
-            if (el) { el.textContent = 'XML súbor bol vytvorený. Pred produkčným použitím ho ešte overte v oficiálnom Peppol validátore a podľa slovenských PASR pravidiel.'; el.style.display = 'block'; el.style.borderColor = '#93c5fd'; el.style.background = '#eff6ff'; el.style.color = '#1e40af'; }
         }
 
         function printInvoice() {
