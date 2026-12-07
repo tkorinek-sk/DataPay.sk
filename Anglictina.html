@@ -1451,7 +1451,198 @@ restartButton.addEventListener('click', () => {
 // Kontrola dostupnosti pri načítaní stránky
 
 checkQuizAvailability();
+(function initSentenceBuilder() {
+    const lessons = Array.from(document.querySelectorAll('details.lesson'));
+    if (!lessons.length) return;
 
+    const rangeFrom = document.getElementById('rangeFrom');
+    const rangeTo = document.getElementById('rangeTo');
+    const countInput = document.getElementById('sentenceCount');
+    const generateBtn = document.getElementById('generateSentencesBtn');
+    const toggleAnswersBtn = document.getElementById('toggleAnswersBtn');
+    const sentencesList = document.getElementById('sentencesList');
+    const sentenceActions = document.getElementById('sentenceActions');
+
+    // Naplnenie výberu lekcií 1..N
+    lessons.forEach((lesson, index) => {
+        const num = index + 1;
+        const labelText = `Lekcia ${num}`;
+
+        const optFrom = document.createElement('option');
+        optFrom.value = num;
+        optFrom.textContent = labelText;
+        rangeFrom.appendChild(optFrom);
+
+        const optTo = document.createElement('option');
+        optTo.value = num;
+        optTo.textContent = labelText;
+        rangeTo.appendChild(optTo);
+
+        // Pridanie tlačidla "Otestuj sa" na koniec každej sekcie (lekcie)
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lesson-test-trigger';
+        btn.textContent = `Otestuj sa (Lekcia ${num})`;
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            rangeFrom.value = num;
+            rangeTo.value = num;
+            buildAndRenderSentences(num, num, Number(countInput.value) || 10);
+            document.getElementById('sentenceBuilder').scrollIntoView({ behavior: 'smooth' });
+        });
+        lesson.appendChild(btn);
+    });
+
+    // Predvolený rozsah 1 až 10 (alebo max počet lekcií)
+    rangeFrom.value = 1;
+    rangeTo.value = Math.min(10, lessons.length);
+
+    function parseWordsFromLesson(lessonEl) {
+        return Array.from(lessonEl.querySelectorAll('.word'))
+            .map(el => {
+                const parts = el.textContent.split(' - ').map(s => s.trim());
+                if (parts.length < 3) return null;
+                return {
+                    en: parts[0],
+                    sk: parts.slice(2).join(' - ').split(',')[0].trim()
+                };
+            })
+            .filter(Boolean);
+    }
+
+    function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Jednoduché šablóny viet postavené na základoch z Lekcie 0 + vybraných slovíčkach
+    function makeSentenceFromPool(pool) {
+        const subjectsToBe = [
+            { sk: 'Ja som', en: 'I am' },
+            { sk: 'Ty si', en: 'You are' },
+            { sk: 'On je', en: 'He is' },
+            { sk: 'Ona je', en: 'She is' },
+            { sk: 'My sme', en: 'We are' },
+            { sk: 'Oni sú', en: 'They are' }
+        ];
+
+        const subjectsToHave = [
+            { sk: 'Ja mám', en: 'I have' },
+            { sk: 'Ty máš', en: 'You have' },
+            { sk: 'On má', en: 'He has' },
+            { sk: 'Ona má', en: 'She has' },
+            { sk: 'My máme', en: 'We have' },
+            { sk: 'Oni majú', en: 'They have' }
+        ];
+
+        const possessives = [
+            { sk: 'môj', en: 'my' },
+            { sk: 'tvoj', en: 'your' },
+            { sk: 'jeho', en: 'his' },
+            { sk: 'jej', en: 'her' },
+            { sk: 'náš', en: 'our' },
+            { sk: 'ich', en: 'their' }
+        ];
+
+        const w1 = pickRandom(pool);
+        const w2 = pickRandom(pool);
+        const pattern = Math.floor(Math.random() * 4);
+
+        if (pattern === 0) {
+            const s = pickRandom(subjectsToBe);
+            return {
+                sk: `${s.sk} ${w1.sk}.`,
+                en: `${s.en} ${w1.en}.`
+            };
+        }
+
+        if (pattern === 1) {
+            const s = pickRandom(subjectsToHave);
+            return {
+                sk: `${s.sk} ${w1.sk} a ${w2.sk}.`,
+                en: `${s.en} ${w1.en} and ${w2.en}.`
+            };
+        }
+
+        if (pattern === 2) {
+            const p = pickRandom(possessives);
+            const demo = Math.random() < 0.5
+                ? { sk: 'Toto je', en: 'This is' }
+                : { sk: 'Tamto je', en: 'That is' };
+            return {
+                sk: `${demo.sk} ${p.sk} ${w1.sk}.`,
+                en: `${demo.en} ${p.en} ${w1.en}.`
+            };
+        }
+
+        const q = Math.random() < 0.5
+            ? { sk: 'Čo je toto', en: 'What is this' }
+            : { sk: 'Kde je', en: 'Where is' };
+
+        if (q.en === 'Where is') {
+            const p = pickRandom(possessives);
+            return {
+                sk: `${q.sk} ${p.sk} ${w1.sk}?`,
+                en: `${q.en} ${p.en} ${w1.en}?`
+            };
+        }
+
+        return {
+            sk: `${q.sk}?`,
+            en: `${q.en}?`
+        };
+    }
+
+    function buildAndRenderSentences(fromNum, toNum, count) {
+        let start = Number(fromNum);
+        let end = Number(toNum);
+        if (start > end) {
+            [start, end] = [end, start];
+            rangeFrom.value = start;
+            rangeTo.value = end;
+        }
+
+        const pool = [];
+        for (let i = start - 1; i < end; i++) {
+            pool.push(...parseWordsFromLesson(lessons[i]));
+        }
+
+        if (!pool.length) {
+            sentencesList.innerHTML = '<p>Vo vybranom rozsahu nie sú žiadne slovíčka.</p>';
+            sentenceActions.hidden = true;
+            return;
+        }
+
+        const safeCount = Math.max(1, Math.min(40, count || 15));
+        const items = [];
+        for (let i = 0; i < safeCount; i++) {
+            items.push(makeSentenceFromPool(pool));
+        }
+
+        sentencesList.innerHTML = items.map((item, idx) => `
+            <div class="sentence-item">
+                <div class="sentence-sk">${idx + 1}. ${item.sk}</div>
+                <input type="text" class="sentence-input" placeholder="Napíš preklad po anglicky...">
+                <div class="sentence-answer">Správne: <strong>${item.en}</strong></div>
+            </div>
+        `).join('');
+
+        sentenceActions.hidden = false;
+    }
+
+    generateBtn.addEventListener('click', () => {
+        buildAndRenderSentences(
+            rangeFrom.value,
+            rangeTo.value,
+            Number(countInput.value) || 15
+        );
+    });
+
+    toggleAnswersBtn.addEventListener('click', () => {
+        const answers = sentencesList.querySelectorAll('.sentence-answer');
+        const anyHidden = Array.from(answers).some(el => !el.classList.contains('visible'));
+        answers.forEach(el => el.classList.toggle('visible', anyHidden));
+    });
+})();
 </script>
 
 </body>
