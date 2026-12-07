@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -154,81 +153,9 @@ summary {
     color: #052c64;
 }
 
-/* MOBILNÉ ZARIADENIA */
+/* TVORBA VIET */
 
-@media(max-width: 600px) {
-    body {
-        padding: 12px;
-    }
-
-    .learning-layout {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .mascot {
-        position: relative;
-        top: auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-        padding: 10px;
-    }
-
-    .mascot-character {
-        font-size: 65px;
-    }
-
-    .mascot-message {
-        font-size: 16px;
-        margin-top: 0;
-    }
-
-    .mascot-stars {
-        display: none;
-    }
-
-    .stats {
-        gap: 8px;
-    }
-
-    .stat {
-        padding: 12px;
-        gap: 8px;
-    }
-
-    .stat-icon {
-        font-size: 24px;
-    }
-
-    .stat strong {
-        font-size: 23px;
-    }
-
-    .columns {
-        grid-template-columns: 1fr;
-    }
-
-    summary {
-        font-size: 17px;
-    }
-}
-
-/* REŠPEKTOVANIE NASTAVENIA OBMEDZENIA POHYBU */
-
-@media (prefers-reduced-motion: reduce) {
-    .mascot-character,
-    .mascot-message,
-    .mascot-stars {
-        animation: none;
-    }
-}
-
-    
-/* ZÁVEREČNÝ TEST */
-
-.quiz-section {
+.sentence-builder {
     background: white;
     padding: 20px;
     margin-top: 25px;
@@ -236,7 +163,7 @@ summary {
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
-.quiz-section h2 {
+.sentence-builder h2 {
     color: #052c64;
     margin-top: 0;
 }
@@ -267,88 +194,6 @@ summary {
     cursor: not-allowed;
 }
 
-.quiz-progress {
-    height: 9px;
-    background: #eee;
-    border-radius: 10px;
-    margin: 15px 0 20px;
-    overflow: hidden;
-}
-
-.quiz-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #2b83d5;
-    transition: width 0.3s;
-}
-
-.quiz-question {
-    font-size: 23px;
-    font-weight: bold;
-    color: #052c64;
-    margin: 20px 0;
-}
-
-.quiz-option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: #f5f7fa;
-    border: 2px solid #e5e9ef;
-    padding: 13px;
-    margin: 9px 0;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.quiz-option:hover:not(:disabled) {
-    background: #eaf2ff;
-    border-color: #2b83d5;
-}
-
-.quiz-option.correct {
-    background: #e3f7e8;
-    border-color: #28a745;
-}
-
-.quiz-option.wrong {
-    background: #fde8e8;
-    border-color: #dc3545;
-}
-
-.quiz-feedback {
-    margin-top: 15px;
-    font-weight: bold;
-    min-height: 24px;
-}
-
-.quiz-result {
-    text-align: center;
-    padding: 20px 10px;
-}
-
-.quiz-result strong {
-    display: block;
-    color: #052c64;
-    font-size: 42px;
-    margin: 15px 0;
-}
-
-.quiz-small {
-    color: #777;
-    font-size: 13px;
-}
-
-@media(max-width: 600px) {
-    .quiz-section {
-        padding: 15px;
-    }
-
-    .quiz-question {
-        font-size: 20px;
-    }
-}
 .lesson-test-trigger {
     margin-top: 12px;
     padding: 8px 14px;
@@ -363,19 +208,6 @@ summary {
 
 .lesson-test-trigger:hover {
     background: #d7e7ff;
-}
-
-.sentence-builder {
-    background: white;
-    padding: 20px;
-    margin-top: 25px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.sentence-builder h2 {
-    color: #052c64;
-    margin-top: 0;
 }
 
 .builder-controls {
@@ -445,6 +277,81 @@ summary {
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 14px;
+}
+
+/* MOBILNÉ ZARIADENIA */
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .learning-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .mascot {
+        position: relative;
+        top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .mascot-character {
+        font-size: 65px;
+    }
+
+    .mascot-message {
+        font-size: 16px;
+        margin-top: 0;
+    }
+
+    .mascot-stars {
+        display: none;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .stat-icon {
+        font-size: 24px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    summary {
+        font-size: 17px;
+    }
+
+    .sentence-builder {
+        padding: 15px;
+    }
+}
+
+/* REŠPEKTOVANIE NASTAVENIA OBMEDZENIA POHYBU */
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-character,
+    .mascot-message,
+    .mascot-stars {
+        animation: none;
+    }
 }
 </style>
 </head>
@@ -660,798 +567,486 @@ summary {
 
         </details>
 
-<details class="lesson" data-date="2026-12-02">
-<summary>📚 Lekcia 4 - Jedlo a nápoje - 2.12.2026</summary>
-
-<div class="word">food - fúd - jedlo</div>
-<div class="word">water - wótr - voda</div>
-<div class="word">milk - milk - mlieko</div>
-<div class="word">bread - bred - chlieb</div>
-<div class="word">butter - batr - maslo</div>
-<div class="word">cheese - číz - syr</div>
-<div class="word">meat - mít - mäso</div>
-<div class="word">fish - fiš - ryba</div>
-<div class="word">chicken - čikn - kuracie mäso</div>
-<div class="word">egg - eg - vajce</div>
-<div class="word">apple - epl - jablko</div>
-<div class="word">banana - benána - banán</div>
-<div class="word">vegetable - vedžtebl - zelenina</div>
-<div class="word">fruit - frút - ovocie</div>
-<div class="word">coffee - kofi - káva</div>
-
-</details>
-
-<details class="lesson" data-date="2026-12-03">
-<summary>📚 Lekcia 5 - Denný režim - 3.12.2026</summary>
-
-<div class="word">wake up - wejk ap - zobudiť sa</div>
-<div class="word">get up - get ap - vstať</div>
-<div class="word">wash - woš - umývať sa</div>
-<div class="word">brush - braš - čistiť (si zuby)</div>
-<div class="word">eat - ít - jesť</div>
-<div class="word">drink - drink - piť</div>
-<div class="word">go - gou - ísť</div>
-<div class="word">work - wörk - pracovať</div>
-<div class="word">study - stadi - študovať</div>
-<div class="word">read - ríd - čítať</div>
-<div class="word">write - rajt - písať</div>
-<div class="word">cook - kuk - variť</div>
-<div class="word">play - plej - hrať sa</div>
-<div class="word">walk - wók - kráčať, prechádzať sa</div>
-<div class="word">sleep - slíp - spať</div>
-
-</details>
-
-<details class="lesson" data-date="2026-12-04">
-<summary>📚 Lekcia 6 - Čas a dni - 4.12.2026</summary>
-
-<div class="word">time - tajm - čas</div>
-<div class="word">day - dej - deň</div>
-<div class="word">week - wík - týždeň</div>
-<div class="word">month - manth - mesiac</div>
-<div class="word">year - jír - rok</div>
-<div class="word">today - tudéj - dnes</div>
-<div class="word">tomorrow - tumorou - zajtra</div>
-<div class="word">yesterday - jesterdéj - včera</div>
-<div class="word">morning - mórning - ráno</div>
-<div class="word">afternoon - áfternún - popoludnie</div>
-<div class="word">evening - ívning - večer</div>
-<div class="word">night - najt - noc</div>
-<div class="word">Monday - mandéj - pondelok</div>
-    <div class="word">Tuesday - tjúsdej - utorok</div>
-    <div class="word">Wednesday - wensdey - streda</div>
-    <div class="word">Thursday - trsdey - štvrtok</div>
-<div class="word">Friday - fraidéj - piatok</div>
-    <div class="word">Saturday - satrdej - sobota</div>
-<div class="word">Sunday - sandéj - nedeľa</div>
-
-</details>
-
-<details class="lesson" data-date="2026-12-05">
-<summary>📚 Lekcia 7 - Oblečenie - 5.12.2026</summary>
-
-<div class="word">clothes - klouz - oblečenie</div>
-<div class="word">shirt - šört - košeľa</div>
-<div class="word">T-shirt - tíšört - tričko</div>
-<div class="word">trousers - trauzers - nohavice</div>
-<div class="word">jeans - džínz - rifle</div>
-<div class="word">dress - dres - šaty</div>
-<div class="word">skirt - skört - sukňa</div>
-<div class="word">jacket - džekit - bunda</div>
-<div class="word">coat - kout - kabát</div>
-<div class="word">shoes - šúz - topánky</div>
-<div class="word">socks - soks - ponožky</div>
-<div class="word">hat - het - klobúk</div>
-<div class="word">cap - kep - šiltovka</div>
-<div class="word">belt - belt - opasok</div>
-<div class="word">pocket - pokit - vrecko</div>
-
-</details>
-
-<details class="lesson" data-date="2026-12-06">
-<summary>📚 Lekcia 8 - Ľudské telo - 6.12.2026</summary>
-
-<div class="word">body - bodi - telo</div>
-<div class="word">head - hed - hlava</div>
-<div class="word">face - fejs - tvár</div>
-<div class="word">eye - aj - oko</div>
-<div class="word">ear - ír - ucho</div>
-<div class="word">nose - nouz - nos</div>
-<div class="word">mouth - mauth - ústa</div>
-<div class="word">tooth - túth - zub</div>
-<div class="word">neck - nek - krk</div>
-<div class="word">shoulder - šouldr - rameno</div>
-<div class="word">arm - árm - rameno, paža</div>
-<div class="word">hand - hend - ruka (dlaň)</div>
-<div class="word">finger - fingr - prst na ruke</div>
-<div class="word">leg - leg - noha</div>
-<div class="word">foot - fut - chodidlo</div>
-
-</details>
-
-<details class="lesson" data-date="2026-12-07">
-<summary>📚 Lekcia 9 - Počasie a príroda - 7.12.2026</summary>
-
-<div class="word">weather - wedr - počasie</div>
-<div class="word">sun - san - slnko</div>
-<div class="word">rain - rejn - dážď</div>
-<div class="word">snow - snou - sneh</div>
-<div class="word">wind - wind - vietor</div>
-<div class="word">cloud - klaud - oblak</div>
-<div class="word">sky - skaj - obloha</div>
-<div class="word">hot - hot - horúci</div>
-<div class="word">cold - kould - studený</div>
-<div class="word">warm - worm - teplý</div>
-<div class="word">cool - kúl - chladný</div>
-<div class="word">tree - trí - strom</div>
-<div class="word">flower - flauer - kvet</div>
-<div class="word">grass - grás - tráva</div>
-<div class="word">forest - forist - les</div>
-
-</details>
-
-
-<details class="lesson" data-date="2026-12-08">
-<summary>📚 Lekcia 10 - Doprava a cestovanie - 8.12.2026</summary>
-
-<div class="word">car - kár - auto</div>
-<div class="word">bus - bas - autobus</div>
-<div class="word">train - trejn - vlak</div>
-<div class="word">plane - plejn - lietadlo</div>
-<div class="word">bicycle - bajsikl - bicykel</div>
-<div class="word">motorcycle - moutrsajkl - motocykel</div>
-<div class="word">taxi - teksi - taxík</div>
-<div class="word">airport - érport - letisko</div>
-<div class="word">station - stejšen - stanica</div>
-<div class="word">ticket - tikit - lístok</div>
-<div class="word">road - roud - cesta</div>
-<div class="word">street - strít - ulica</div>
-<div class="word">travel - trevl - cestovať</div>
-<div class="word">holiday - holidej - dovolenka</div>
-<div class="word">luggage - lagidž - batožina</div>
-
-</details>
-<!-- LEKCIA 11 -->
-
-<details class="lesson" data-date="2026-12-09">
-<summary>📚 Lekcia 11 - Mesto a miesta - 9.12.2026</summary>
-
-<div class="word">city - siti - mesto</div>
-<div class="word">town - taun - mestečko</div>
-<div class="word">village - vilidž - dedina</div>
-<div class="word">shop - šop - obchod</div>
-<div class="word">supermarket - súprmárkit - supermarket</div>
-<div class="word">school - skúl - škola</div>
-<div class="word">hospital - hospital - nemocnica</div>
-<div class="word">bank - benk - banka</div>
-<div class="word">restaurant - restront - reštaurácia</div>
-<div class="word">hotel - houtel - hotel</div>
-<div class="word">park - párk - park</div>
-<div class="word">church - čörč - kostol</div>
-<div class="word">bridge - bridž - most</div>
-<div class="word">square - skwér - námestie</div>
-<div class="word">place - plejs - miesto</div>
-
-</details>
-
-
-<!-- LEKCIA 12 -->
-
-<details class="lesson" data-date="2026-12-10">
-<summary>📚 Lekcia 12 - Práca a kancelária - 10.12.2026</summary>
-
-<div class="word">job - džob - práca, zamestnanie</div>
-<div class="word">office - ofis - kancelária</div>
-<div class="word">company - kampani - spoločnosť</div>
-<div class="word">boss - bos - šéf</div>
-<div class="word">colleague - kolíg - kolega</div>
-<div class="word">manager - menidžr - manažér</div>
-<div class="word">meeting - míting - stretnutie</div>
-<div class="word">computer - kompjútr - počítač</div>
-<div class="word">email - ímejl - e-mail</div>
-<div class="word">phone - foun - telefón</div>
-<div class="word">desk - desk - pracovný stôl</div>
-<div class="word">document - dokjument - dokument</div>
-<div class="word">project - prodžekt - projekt</div>
-<div class="word">task - tásk - úloha</div>
-<div class="word">break - brejk - prestávka</div>
-
-</details>
-
-
-<!-- LEKCIA 13 -->
-
-<details class="lesson" data-date="2026-12-11">
-<summary>📚 Lekcia 13 - Nakupovanie - 11.12.2026</summary>
-
-<div class="word">buy - baj - kúpiť</div>
-<div class="word">sell - sel - predať</div>
-<div class="word">price - prajs - cena</div>
-<div class="word">money - mani - peniaze</div>
-<div class="word">cash - keš - hotovosť</div>
-<div class="word">card - kárd - karta</div>
-<div class="word">cheap - číp - lacný</div>
-<div class="word">expensive - ikspensiv - drahý</div>
-<div class="word">customer - kastomr - zákazník</div>
-<div class="word">bag - beg - taška</div>
-<div class="word">size - sajz - veľkosť</div>
-<div class="word">open - oupn - otvorený</div>
-<div class="word">closed - klouzd - zatvorený</div>
-<div class="word">pay - pej - platiť</div>
-<div class="word">change - čejndž - výdavok, drobné</div>
-
-</details>
-
-
-<!-- LEKCIA 14 -->
-
-<details class="lesson" data-date="2026-12-12">
-<summary>📚 Lekcia 14 - Reštaurácia - 12.12.2026</summary>
-
-<div class="word">menu - menju - jedálny lístok</div>
-<div class="word">table - tejbl - stôl</div>
-<div class="word">waiter - wejtr - čašník</div>
-<div class="word">waitress - wejtris - čašníčka</div>
-<div class="word">breakfast - brekfast - raňajky</div>
-<div class="word">lunch - lanč - obed</div>
-<div class="word">dinner - dinr - večera</div>
-<div class="word">meal - míl - jedlo, pokrm</div>
-<div class="word">soup - súp - polievka</div>
-<div class="word">salad - selad - šalát</div>
-<div class="word">beer - bír - pivo</div>
-<div class="word">wine - wajn - víno</div>
-<div class="word">order - órdr - objednať</div>
-<div class="word">bill - bil - účet</div>
-<div class="word">tip - tip - prepitné</div>
-
-</details>
-
-
-<!-- LEKCIA 15 -->
-
-<details class="lesson" data-date="2026-12-13">
-<summary>📚 Lekcia 15 - Zdravie a choroba - 13.12.2026</summary>
-
-<div class="word">health - helth - zdravie</div>
-<div class="word">doctor - doktr - doktor</div>
-<div class="word">nurse - nörs - zdravotná sestra</div>
-<div class="word">medicine - medisin - liek</div>
-<div class="word">pain - pejn - bolesť</div>
-<div class="word">sick - sik - chorý</div>
-<div class="word">healthy - helthi - zdravý</div>
-<div class="word">fever - fívr - horúčka</div>
-<div class="word">cough - kof - kašeľ</div>
-<div class="word">cold - kould - nádcha</div>
-<div class="word">hurt - hört - bolieť, zraniť</div>
-<div class="word">rest - rest - odpočinok</div>
-<div class="word">help - help - pomoc</div>
-<div class="word">pharmacy - farmasi - lekáreň</div>
-<div class="word">appointment - apojntment - dohodnutý termín</div>
-
-</details>
-
-
-<!-- LEKCIA 16 -->
-
-<details class="lesson" data-date="2026-12-14">
-<summary>📚 Lekcia 16 - Škola a učenie - 14.12.2026</summary>
-
-<div class="word">student - stjúdent - študent</div>
-<div class="word">teacher - tíčr - učiteľ</div>
-<div class="word">lesson - lesn - lekcia</div>
-<div class="word">book - buk - kniha</div>
-<div class="word">page - pejdž - strana</div>
-<div class="word">pen - pen - pero</div>
-<div class="word">pencil - pensl - ceruzka</div>
-<div class="word">question - kwesčn - otázka</div>
-<div class="word">answer - ánsr - odpoveď</div>
-<div class="word">learn - lörn - učiť sa</div>
-<div class="word">understand - anderstend - rozumieť</div>
-<div class="word">remember - rimembr - pamätať si</div>
-<div class="word">test - test - test</div>
-<div class="word">example - igzámpl - príklad</div>
-<div class="word">language - lengwidž - jazyk</div>
-
-</details>
-
-
-<!-- LEKCIA 17 -->
-
-<details class="lesson" data-date="2026-12-15">
-<summary>📚 Lekcia 17 - Voľný čas a hobby - 15.12.2026</summary>
-
-<div class="word">hobby - hobi - záľuba</div>
-<div class="word">music - mjúzik - hudba</div>
-<div class="word">movie - múvi - film</div>
-<div class="word">game - gejm - hra</div>
-<div class="word">sport - spórt - šport</div>
-<div class="word">football - futból - futbal</div>
-<div class="word">swim - swim - plávať</div>
-<div class="word">run - ran - behať</div>
-<div class="word">dance - dens - tancovať</div>
-<div class="word">sing - sing - spievať</div>
-<div class="word">watch - woč - pozerať</div>
-<div class="word">listen - lisn - počúvať</div>
-<div class="word">visit - vizit - navštíviť</div>
-<div class="word">relax - rilaks - oddychovať</div>
-<div class="word">fun - fan - zábava</div>
-
-</details>
-
-
-<!-- LEKCIA 18 -->
-
-<details class="lesson" data-date="2026-12-16">
-<summary>📚 Lekcia 18 - Pocity a emócie - 16.12.2026</summary>
-
-<div class="word">happy - hepi - šťastný</div>
-<div class="word">sad - sed - smutný</div>
-<div class="word">angry - engri - nahnevaný</div>
-<div class="word">tired - tajrd - unavený</div>
-<div class="word">hungry - hangri - hladný</div>
-<div class="word">thirsty - thörsti - smädný</div>
-<div class="word">afraid - afrejd - vystrašený</div>
-<div class="word">worried - warid - znepokojený</div>
-<div class="word">excited - iksajtid - nadšený</div>
-<div class="word">surprised - srprajzd - prekvapený</div>
-<div class="word">bored - bórd - znudený</div>
-<div class="word">calm - kám - pokojný</div>
-<div class="word">fine - fajn - v poriadku</div>
-<div class="word">feel - fíl - cítiť sa</div>
-<div class="word">love - lav - milovať, láska</div>
-
-</details>
-
-
-<!-- LEKCIA 19 -->
-
-<details class="lesson" data-date="2026-12-17">
-<summary>📚 Lekcia 19 - Základné prídavné mená - 17.12.2026</summary>
-
-<div class="word">good - gud - dobrý</div>
-<div class="word">bad - bed - zlý</div>
-<div class="word">big - big - veľký</div>
-<div class="word">small - smól - malý</div>
-<div class="word">new - njú - nový</div>
-<div class="word">old - ould - starý</div>
-<div class="word">young - jang - mladý</div>
-<div class="word">fast - fást - rýchly</div>
-<div class="word">slow - slou - pomalý</div>
-<div class="word">easy - ízi - jednoduchý</div>
-<div class="word">difficult - difiklt - ťažký, náročný</div>
-<div class="word">beautiful - bjútifl - krásny</div>
-<div class="word">clean - klín - čistý</div>
-<div class="word">dirty - dörti - špinavý</div>
-<div class="word">important - impórtnt - dôležitý</div>
-
-</details>
-
-
-<!-- LEKCIA 20 -->
-
-<details class="lesson" data-date="2026-12-18">
-<summary>📚 Lekcia 20 - Najdôležitejšie slovesá - 18.12.2026</summary>
-
-<div class="word">do - dú - robiť</div>
-<div class="word">make - mejk - urobiť, vytvoriť</div>
-<div class="word">come - kam - prísť</div>
-<div class="word">see - sí - vidieť</div>
-<div class="word">look - luk - pozerať sa</div>
-<div class="word">know - nou - vedieť, poznať</div>
-<div class="word">want - wont - chcieť</div>
-<div class="word">need - níd - potrebovať</div>
-<div class="word">give - giv - dať</div>
-<div class="word">take - tejk - vziať</div>
-<div class="word">speak - spík - hovoriť</div>
-<div class="word">say - sej - povedať</div>
-<div class="word">ask - ásk - opýtať sa</div>
-<div class="word">find - fajnd - nájsť</div>
-<div class="word">think - think - myslieť</div>
-
-</details>
-<!-- ZÁVEREČNÝ TEST -->
-<section class="sentence-builder" id="sentenceBuilder">
-    <h2>✍️ Tvorba viet – výber rozsahu lekcií</h2>
-    <p class="quiz-description">
-        Vyber si rozsah lekcií (alebo klikni na „Otestuj sa“ pri konkrétnej lekcii) a vygeneruj si vety na preklad do angličtiny.
-    </p>
-
-    <div class="builder-controls">
-        <label>
-            Od lekcie
-            <select id="rangeFrom"></select>
-        </label>
-
-        <label>
-            Do lekcie
-            <select id="rangeTo"></select>
-        </label>
-
-        <label>
-            Počet viet
-            <input type="number" id="sentenceCount" min="5" max="40" value="15">
-        </label>
-
-        <button type="button" class="quiz-button" id="generateSentencesBtn" style="margin-top:0;">
-            Vygenerovať vety
-        </button>
-    </div>
-
-    <div id="sentencesList"></div>
-
-    <div class="builder-actions" id="sentenceActions" hidden>
-        <button type="button" class="quiz-button" id="toggleAnswersBtn" style="margin-top:0;">
-            Zobraziť / skryť správne preklady
-        </button>
-    </div>
-</section>
-<section class="quiz-section" id="finalQuiz">
-
-    <h2>🎓 Záverečný test – Lekcie 1 až 5</h2>
-
-    <p class="quiz-description">
-        Otestuj si, koľko anglických slovíčok si sa naučil.
-        Čaká ťa 85 otázok z piatich lekcií.
-    </p>
-
-    <div id="quizIntro">
-
-        <p>📝 Každá otázka má štyri možnosti a iba jednu správnu odpoveď.</p>
-        <p>🎯 Cieľom je dosiahnuť čo najlepší výsledok.</p>
-        <p>🔀 Otázky aj odpovede sa pri každom teste premiešajú.</p>
-
-        <button class="quiz-button" id="startQuiz">
-            Začať test
-        </button>
-
-        <p class="quiz-small" id="quizAvailability"></p>
-
-    </div>
-
-    <div id="quizGame" hidden>
-
-        <div>
-            Otázka <strong id="questionNumber">1</strong>
-            z <strong id="questionTotal">85</strong>
-        </div>
-
-        <div class="quiz-progress">
-            <div class="quiz-progress-bar" id="progressBar"></div>
-        </div>
-
-        <div class="quiz-question" id="questionText"></div>
-
-        <div id="answerOptions"></div>
-
-        <div class="quiz-feedback" id="quizFeedback"></div>
-
-        <button class="quiz-button" id="nextQuestion" hidden>
-            Ďalšia otázka
-        </button>
-
-    </div>
-
-    <div id="quizResult" class="quiz-result" hidden>
-
-        <h2>🏆 Test dokončený!</h2>
-
-        <strong id="finalPercentage">0 %</strong>
-
-        <p id="finalScore"></p>
-
-        <h3 id="finalMessage"></h3>
-
-        <button class="quiz-button" id="restartQuiz">
-            Zopakovať test
-        </button>
-
-    </div>
-
-</section>
 
+        <!-- LEKCIA 4 -->
+
+        <details class="lesson" data-date="2026-12-02">
+            <summary>📚 Lekcia 4 - Jedlo a nápoje - 2.12.2026</summary>
+
+            <div class="word">food - fúd - jedlo</div>
+            <div class="word">water - wótr - voda</div>
+            <div class="word">milk - milk - mlieko</div>
+            <div class="word">bread - bred - chlieb</div>
+            <div class="word">butter - batr - maslo</div>
+            <div class="word">cheese - číz - syr</div>
+            <div class="word">meat - mít - mäso</div>
+            <div class="word">fish - fiš - ryba</div>
+            <div class="word">chicken - čikn - kuracie mäso</div>
+            <div class="word">egg - eg - vajce</div>
+            <div class="word">apple - epl - jablko</div>
+            <div class="word">banana - benána - banán</div>
+            <div class="word">vegetable - vedžtebl - zelenina</div>
+            <div class="word">fruit - frút - ovocie</div>
+            <div class="word">coffee - kofi - káva</div>
+
+        </details>
+
+
+        <!-- LEKCIA 5 -->
+
+        <details class="lesson" data-date="2026-12-03">
+            <summary>📚 Lekcia 5 - Denný režim - 3.12.2026</summary>
+
+            <div class="word">wake up - wejk ap - zobudiť sa</div>
+            <div class="word">get up - get ap - vstať</div>
+            <div class="word">wash - woš - umývať sa</div>
+            <div class="word">brush - braš - čistiť (si zuby)</div>
+            <div class="word">eat - ít - jesť</div>
+            <div class="word">drink - drink - piť</div>
+            <div class="word">go - gou - ísť</div>
+            <div class="word">work - wörk - pracovať</div>
+            <div class="word">study - stadi - študovať</div>
+            <div class="word">read - ríd - čítať</div>
+            <div class="word">write - rajt - písať</div>
+            <div class="word">cook - kuk - variť</div>
+            <div class="word">play - plej - hrať sa</div>
+            <div class="word">walk - wók - kráčať, prechádzať sa</div>
+            <div class="word">sleep - slíp - spať</div>
+
+        </details>
+
+
+        <!-- LEKCIA 6 -->
+
+        <details class="lesson" data-date="2026-12-04">
+            <summary>📚 Lekcia 6 - Čas a dni - 4.12.2026</summary>
+
+            <div class="word">time - tajm - čas</div>
+            <div class="word">day - dej - deň</div>
+            <div class="word">week - wík - týždeň</div>
+            <div class="word">month - manth - mesiac</div>
+            <div class="word">year - jír - rok</div>
+            <div class="word">today - tudéj - dnes</div>
+            <div class="word">tomorrow - tumorou - zajtra</div>
+            <div class="word">yesterday - jesterdéj - včera</div>
+            <div class="word">morning - mórning - ráno</div>
+            <div class="word">afternoon - áfternún - popoludnie</div>
+            <div class="word">evening - ívning - večer</div>
+            <div class="word">night - najt - noc</div>
+            <div class="word">Monday - mandéj - pondelok</div>
+            <div class="word">Tuesday - tjúsdej - utorok</div>
+            <div class="word">Wednesday - wensdey - streda</div>
+            <div class="word">Thursday - trsdey - štvrtok</div>
+            <div class="word">Friday - fraidéj - piatok</div>
+            <div class="word">Saturday - satrdej - sobota</div>
+            <div class="word">Sunday - sandéj - nedeľa</div>
+
+        </details>
+
+
+        <!-- LEKCIA 7 -->
+
+        <details class="lesson" data-date="2026-12-05">
+            <summary>📚 Lekcia 7 - Oblečenie - 5.12.2026</summary>
+
+            <div class="word">clothes - klouz - oblečenie</div>
+            <div class="word">shirt - šört - košeľa</div>
+            <div class="word">T-shirt - tíšört - tričko</div>
+            <div class="word">trousers - trauzers - nohavice</div>
+            <div class="word">jeans - džínz - rifle</div>
+            <div class="word">dress - dres - šaty</div>
+            <div class="word">skirt - skört - sukňa</div>
+            <div class="word">jacket - džekit - bunda</div>
+            <div class="word">coat - kout - kabát</div>
+            <div class="word">shoes - šúz - topánky</div>
+            <div class="word">socks - soks - ponožky</div>
+            <div class="word">hat - het - klobúk</div>
+            <div class="word">cap - kep - šiltovka</div>
+            <div class="word">belt - belt - opasok</div>
+            <div class="word">pocket - pokit - vrecko</div>
+
+        </details>
+
+
+        <!-- LEKCIA 8 -->
+
+        <details class="lesson" data-date="2026-12-06">
+            <summary>📚 Lekcia 8 - Ľudské telo - 6.12.2026</summary>
+
+            <div class="word">body - bodi - telo</div>
+            <div class="word">head - hed - hlava</div>
+            <div class="word">face - fejs - tvár</div>
+            <div class="word">eye - aj - oko</div>
+            <div class="word">ear - ír - ucho</div>
+            <div class="word">nose - nouz - nos</div>
+            <div class="word">mouth - mauth - ústa</div>
+            <div class="word">tooth - túth - zub</div>
+            <div class="word">neck - nek - krk</div>
+            <div class="word">shoulder - šouldr - rameno</div>
+            <div class="word">arm - árm - rameno, paža</div>
+            <div class="word">hand - hend - ruka (dlaň)</div>
+            <div class="word">finger - fingr - prst na ruke</div>
+            <div class="word">leg - leg - noha</div>
+            <div class="word">foot - fut - chodidlo</div>
+
+        </details>
+
+
+        <!-- LEKCIA 9 -->
+
+        <details class="lesson" data-date="2026-12-07">
+            <summary>📚 Lekcia 9 - Počasie a príroda - 7.12.2026</summary>
+
+            <div class="word">weather - wedr - počasie</div>
+            <div class="word">sun - san - slnko</div>
+            <div class="word">rain - rejn - dážď</div>
+            <div class="word">snow - snou - sneh</div>
+            <div class="word">wind - wind - vietor</div>
+            <div class="word">cloud - klaud - oblak</div>
+            <div class="word">sky - skaj - obloha</div>
+            <div class="word">hot - hot - horúci</div>
+            <div class="word">cold - kould - studený</div>
+            <div class="word">warm - worm - teplý</div>
+            <div class="word">cool - kúl - chladný</div>
+            <div class="word">tree - trí - strom</div>
+            <div class="word">flower - flauer - kvet</div>
+            <div class="word">grass - grás - tráva</div>
+            <div class="word">forest - forist - les</div>
+
+        </details>
+
+
+        <!-- LEKCIA 10 -->
+
+        <details class="lesson" data-date="2026-12-08">
+            <summary>📚 Lekcia 10 - Doprava a cestovanie - 8.12.2026</summary>
+
+            <div class="word">car - kár - auto</div>
+            <div class="word">bus - bas - autobus</div>
+            <div class="word">train - trejn - vlak</div>
+            <div class="word">plane - plejn - lietadlo</div>
+            <div class="word">bicycle - bajsikl - bicykel</div>
+            <div class="word">motorcycle - moutrsajkl - motocykel</div>
+            <div class="word">taxi - teksi - taxík</div>
+            <div class="word">airport - érport - letisko</div>
+            <div class="word">station - stejšen - stanica</div>
+            <div class="word">ticket - tikit - lístok</div>
+            <div class="word">road - roud - cesta</div>
+            <div class="word">street - strít - ulica</div>
+            <div class="word">travel - trevl - cestovať</div>
+            <div class="word">holiday - holidej - dovolenka</div>
+            <div class="word">luggage - lagidž - batožina</div>
+
+        </details>
+
+
+        <!-- LEKCIA 11 -->
+
+        <details class="lesson" data-date="2026-12-09">
+            <summary>📚 Lekcia 11 - Mesto a miesta - 9.12.2026</summary>
+
+            <div class="word">city - siti - mesto</div>
+            <div class="word">town - taun - mestečko</div>
+            <div class="word">village - vilidž - dedina</div>
+            <div class="word">shop - šop - obchod</div>
+            <div class="word">supermarket - súprmárkit - supermarket</div>
+            <div class="word">school - skúl - škola</div>
+            <div class="word">hospital - hospital - nemocnica</div>
+            <div class="word">bank - benk - banka</div>
+            <div class="word">restaurant - restront - reštaurácia</div>
+            <div class="word">hotel - houtel - hotel</div>
+            <div class="word">park - párk - park</div>
+            <div class="word">church - čörč - kostol</div>
+            <div class="word">bridge - bridž - most</div>
+            <div class="word">square - skwér - námestie</div>
+            <div class="word">place - plejs - miesto</div>
+
+        </details>
+
+
+        <!-- LEKCIA 12 -->
+
+        <details class="lesson" data-date="2026-12-10">
+            <summary>📚 Lekcia 12 - Práca a kancelária - 10.12.2026</summary>
+
+            <div class="word">job - džob - práca, zamestnanie</div>
+            <div class="word">office - ofis - kancelária</div>
+            <div class="word">company - kampani - spoločnosť</div>
+            <div class="word">boss - bos - šéf</div>
+            <div class="word">colleague - kolíg - kolega</div>
+            <div class="word">manager - menidžr - manažér</div>
+            <div class="word">meeting - míting - stretnutie</div>
+            <div class="word">computer - kompjútr - počítač</div>
+            <div class="word">email - ímejl - e-mail</div>
+            <div class="word">phone - foun - telefón</div>
+            <div class="word">desk - desk - pracovný stôl</div>
+            <div class="word">document - dokjument - dokument</div>
+            <div class="word">project - prodžekt - projekt</div>
+            <div class="word">task - tásk - úloha</div>
+            <div class="word">break - brejk - prestávka</div>
+
+        </details>
+
+
+        <!-- LEKCIA 13 -->
+
+        <details class="lesson" data-date="2026-12-11">
+            <summary>📚 Lekcia 13 - Nakupovanie - 11.12.2026</summary>
+
+            <div class="word">buy - baj - kúpiť</div>
+            <div class="word">sell - sel - predať</div>
+            <div class="word">price - prajs - cena</div>
+            <div class="word">money - mani - peniaze</div>
+            <div class="word">cash - keš - hotovosť</div>
+            <div class="word">card - kárd - karta</div>
+            <div class="word">cheap - číp - lacný</div>
+            <div class="word">expensive - ikspensiv - drahý</div>
+            <div class="word">customer - kastomr - zákazník</div>
+            <div class="word">bag - beg - taška</div>
+            <div class="word">size - sajz - veľkosť</div>
+            <div class="word">open - oupn - otvorený</div>
+            <div class="word">closed - klouzd - zatvorený</div>
+            <div class="word">pay - pej - platiť</div>
+            <div class="word">change - čejndž - výdavok, drobné</div>
+
+        </details>
+
+
+        <!-- LEKCIA 14 -->
+
+        <details class="lesson" data-date="2026-12-12">
+            <summary>📚 Lekcia 14 - Reštaurácia - 12.12.2026</summary>
+
+            <div class="word">menu - menju - jedálny lístok</div>
+            <div class="word">table - tejbl - stôl</div>
+            <div class="word">waiter - wejtr - čašník</div>
+            <div class="word">waitress - wejtris - čašníčka</div>
+            <div class="word">breakfast - brekfast - raňajky</div>
+            <div class="word">lunch - lanč - obed</div>
+            <div class="word">dinner - dinr - večera</div>
+            <div class="word">meal - míl - jedlo, pokrm</div>
+            <div class="word">soup - súp - polievka</div>
+            <div class="word">salad - selad - šalát</div>
+            <div class="word">beer - bír - pivo</div>
+            <div class="word">wine - wajn - víno</div>
+            <div class="word">order - órdr - objednať</div>
+            <div class="word">bill - bil - účet</div>
+            <div class="word">tip - tip - prepitné</div>
+
+        </details>
+
+
+        <!-- LEKCIA 15 -->
+
+        <details class="lesson" data-date="2026-12-13">
+            <summary>📚 Lekcia 15 - Zdravie a choroba - 13.12.2026</summary>
+
+            <div class="word">health - helth - zdravie</div>
+            <div class="word">doctor - doktr - doktor</div>
+            <div class="word">nurse - nörs - zdravotná sestra</div>
+            <div class="word">medicine - medisin - liek</div>
+            <div class="word">pain - pejn - bolesť</div>
+            <div class="word">sick - sik - chorý</div>
+            <div class="word">healthy - helthi - zdravý</div>
+            <div class="word">fever - fívr - horúčka</div>
+            <div class="word">cough - kof - kašeľ</div>
+            <div class="word">cold - kould - nádcha</div>
+            <div class="word">hurt - hört - bolieť, zraniť</div>
+            <div class="word">rest - rest - odpočinok</div>
+            <div class="word">help - help - pomoc</div>
+            <div class="word">pharmacy - farmasi - lekáreň</div>
+            <div class="word">appointment - apojntment - dohodnutý termín</div>
+
+        </details>
+
+
+        <!-- LEKCIA 16 -->
+
+        <details class="lesson" data-date="2026-12-14">
+            <summary>📚 Lekcia 16 - Škola a učenie - 14.12.2026</summary>
+
+            <div class="word">student - stjúdent - študent</div>
+            <div class="word">teacher - tíčr - učiteľ</div>
+            <div class="word">lesson - lesn - lekcia</div>
+            <div class="word">book - buk - kniha</div>
+            <div class="word">page - pejdž - strana</div>
+            <div class="word">pen - pen - pero</div>
+            <div class="word">pencil - pensl - ceruzka</div>
+            <div class="word">question - kwesčn - otázka</div>
+            <div class="word">answer - ánsr - odpoveď</div>
+            <div class="word">learn - lörn - učiť sa</div>
+            <div class="word">understand - anderstend - rozumieť</div>
+            <div class="word">remember - rimembr - pamätať si</div>
+            <div class="word">test - test - test</div>
+            <div class="word">example - igzámpl - príklad</div>
+            <div class="word">language - lengwidž - jazyk</div>
+
+        </details>
+
+
+        <!-- LEKCIA 17 -->
+
+        <details class="lesson" data-date="2026-12-15">
+            <summary>📚 Lekcia 17 - Voľný čas a hobby - 15.12.2026</summary>
+
+            <div class="word">hobby - hobi - záľuba</div>
+            <div class="word">music - mjúzik - hudba</div>
+            <div class="word">movie - múvi - film</div>
+            <div class="word">game - gejm - hra</div>
+            <div class="word">sport - spórt - šport</div>
+            <div class="word">football - futból - futbal</div>
+            <div class="word">swim - swim - plávať</div>
+            <div class="word">run - ran - behať</div>
+            <div class="word">dance - dens - tancovať</div>
+            <div class="word">sing - sing - spievať</div>
+            <div class="word">watch - woč - pozerať</div>
+            <div class="word">listen - lisn - počúvať</div>
+            <div class="word">visit - vizit - navštíviť</div>
+            <div class="word">relax - rilaks - oddychovať</div>
+            <div class="word">fun - fan - zábava</div>
+
+        </details>
+
+
+        <!-- LEKCIA 18 -->
+
+        <details class="lesson" data-date="2026-12-16">
+            <summary>📚 Lekcia 18 - Pocity a emócie - 16.12.2026</summary>
+
+            <div class="word">happy - hepi - šťastný</div>
+            <div class="word">sad - sed - smutný</div>
+            <div class="word">angry - engri - nahnevaný</div>
+            <div class="word">tired - tajrd - unavený</div>
+            <div class="word">hungry - hangri - hladný</div>
+            <div class="word">thirsty - thörsti - smädný</div>
+            <div class="word">afraid - afrejd - vystrašený</div>
+            <div class="word">worried - warid - znepokojený</div>
+            <div class="word">excited - iksajtid - nadšený</div>
+            <div class="word">surprised - srprajzd - prekvapený</div>
+            <div class="word">bored - bórd - znudený</div>
+            <div class="word">calm - kám - pokojný</div>
+            <div class="word">fine - fajn - v poriadku</div>
+            <div class="word">feel - fíl - cítiť sa</div>
+            <div class="word">love - lav - milovať, láska</div>
+
+        </details>
+
+
+        <!-- LEKCIA 19 -->
+
+        <details class="lesson" data-date="2026-12-17">
+            <summary>📚 Lekcia 19 - Základné prídavné mená - 17.12.2026</summary>
+
+            <div class="word">good - gud - dobrý</div>
+            <div class="word">bad - bed - zlý</div>
+            <div class="word">big - big - veľký</div>
+            <div class="word">small - smól - malý</div>
+            <div class="word">new - njú - nový</div>
+            <div class="word">old - ould - starý</div>
+            <div class="word">young - jang - mladý</div>
+            <div class="word">fast - fást - rýchly</div>
+            <div class="word">slow - slou - pomalý</div>
+            <div class="word">easy - ízi - jednoduchý</div>
+            <div class="word">difficult - difiklt - ťažký, náročný</div>
+            <div class="word">beautiful - bjútifl - krásny</div>
+            <div class="word">clean - klín - čistý</div>
+            <div class="word">dirty - dörti - špinavý</div>
+            <div class="word">important - impórtnt - dôležitý</div>
+
+        </details>
+
+
+        <!-- LEKCIA 20 -->
+
+        <details class="lesson" data-date="2026-12-18">
+            <summary>📚 Lekcia 20 - Najdôležitejšie slovesá - 18.12.2026</summary>
+
+            <div class="word">do - dú - robiť</div>
+            <div class="word">make - mejk - urobiť, vytvoriť</div>
+            <div class="word">come - kam - prísť</div>
+            <div class="word">see - sí - vidieť</div>
+            <div class="word">look - luk - pozerať sa</div>
+            <div class="word">know - nou - vedieť, poznať</div>
+            <div class="word">want - wont - chcieť</div>
+            <div class="word">need - níd - potrebovať</div>
+            <div class="word">give - giv - dať</div>
+            <div class="word">take - tejk - vziať</div>
+            <div class="word">speak - spík - hovoriť</div>
+            <div class="word">say - sej - povedať</div>
+            <div class="word">ask - ásk - opýtať sa</div>
+            <div class="word">find - fajnd - nájsť</div>
+            <div class="word">think - think - myslieť</div>
+
+        </details>
+
+
+        <!-- TVORBA VIET -->
+
+        <section class="sentence-builder" id="sentenceBuilder">
+            <h2>✍️ Tvorba viet – výber rozsahu lekcií</h2>
+            <p class="quiz-description">
+                Vyber si rozsah lekcií (alebo klikni na „Otestuj sa“ pri konkrétnej lekcii) a vygeneruj si vety na preklad do angličtiny.
+            </p>
+
+            <div class="builder-controls">
+                <label>
+                    Od lekcie
+                    <select id="rangeFrom"></select>
+                </label>
+
+                <label>
+                    Do lekcie
+                    <select id="rangeTo"></select>
+                </label>
+
+                <label>
+                    Počet viet
+                    <input type="number" id="sentenceCount" min="5" max="40" value="15">
+                </label>
+
+                <button type="button" class="quiz-button" id="generateSentencesBtn" style="margin-top:0;">
+                    Vygenerovať vety
+                </button>
+            </div>
+
+            <div id="sentencesList"></div>
+
+            <div class="builder-actions" id="sentenceActions" hidden>
+                <button type="button" class="quiz-button" id="toggleAnswersBtn" style="margin-top:0;">
+                    Zobraziť / skryť správne preklady
+                </button>
+            </div>
+        </section>
 
     </main>
 
 </div>
 
 
-<!-- AUTOMATICKÉ POČÍTANIE PODĽA DÁTUMU -->
-
 <script>
-
 function updateStats() {
-
-    // Aktuálny lokálny dátum vo formáte YYYY-MM-DD
     const now = new Date();
-
     const today =
         now.getFullYear() + '-' +
         String(now.getMonth() + 1).padStart(2, '0') + '-' +
         String(now.getDate()).padStart(2, '0');
 
-    // Vyberieme iba lekcie, ktoré už mali svoj dátum
     const completedLessons = Array.from(
         document.querySelectorAll('details.lesson')
     ).filter(lesson => lesson.dataset.date <= today);
 
-    // Spočítame slovíčka iba v prejdených lekciách
     let totalWords = 0;
-
     completedLessons.forEach(lesson => {
         totalWords += lesson.querySelectorAll('.word').length;
     });
 
-    // Aktualizácia štatistiky
-    document.getElementById('lessonCount').textContent =
-        completedLessons.length;
-
-    document.getElementById('wordCount').textContent =
-        totalWords;
+    document.getElementById('lessonCount').textContent = completedLessons.length;
+    document.getElementById('wordCount').textContent = totalWords;
 }
 
-// Spustenie po načítaní stránky
-document.addEventListener('DOMContentLoaded', updateStats);
+document.addEventListener('DOMContentLoaded', () => {
+    updateStats();
 
-// ZÁVEREČNÝ TEST Z PRVÝCH PIATICH LEKCIÍ
-
-let quizQuestions = [];
-let currentQuestion = 0;
-let correctAnswers = 0;
-let answered = false;
-
-const startButton = document.getElementById('startQuiz');
-const nextButton = document.getElementById('nextQuestion');
-const restartButton = document.getElementById('restartQuiz');
-
-
-function getQuizWords() {
-    // Vyberieme prvých päť lekcií.
-    // Dátumy lekcií sa pri teste vôbec nekontrolujú.
-    const lessons = Array.from(
-        document.querySelectorAll('details.lesson')
-    ).slice(0, 5);
-
-    if (lessons.length < 5) {
-        return [];
-    }
-
-    const words = [];
-
-    lessons.forEach(lesson => {
-        lesson.querySelectorAll('.word').forEach(element => {
-            const parts = element.textContent
-                .split(' - ')
-                .map(part => part.trim());
-
-            if (parts.length >= 3) {
-                words.push({
-                    english: parts[0],
-                    pronunciation: parts[1],
-                    slovak: parts.slice(2).join(' - ')
-                });
-            }
-        });
-    });
-
-    return words;
-}
-
-// Test je vždy dostupný.
-function checkQuizAvailability() {
-    const words = getQuizWords();
-    const availability = document.getElementById('quizAvailability');
-
-    startButton.disabled = words.length < 4;
-
-    availability.textContent =
-        words.length + ' otázok pripravených. Test môžeš spustiť kedykoľvek!';
-}
-// Náhodné premiešanie otázok a odpovedí
-
-function shuffleArray(array) {
-    const shuffled = [...array];
-
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-
-    return shuffled;
-}
-// Spustenie testu
-
-function startQuiz() {
-    const words = getQuizWords();
-
-    if (!words || words.length < 4) {
-        return;
-    }
-
-    quizQuestions = shuffleArray(words);
-
-    currentQuestion = 0;
-    correctAnswers = 0;
-
-    document.getElementById('quizIntro').hidden = true;
-    document.getElementById('quizResult').hidden = true;
-    document.getElementById('quizGame').hidden = false;
-
-    document.getElementById('questionTotal').textContent =
-        quizQuestions.length;
-
-    showQuestion();
-}
-
-// Zobrazenie otázky
-
-function showQuestion() {
-    answered = false;
-
-    const question = quizQuestions[currentQuestion];
-
-    document.getElementById('questionNumber').textContent =
-        currentQuestion + 1;
-
-    document.getElementById('questionText').textContent =
-        'Ako sa povie po anglicky: ' + question.slovak + '?';
-
-    document.getElementById('quizFeedback').textContent = '';
-
-    nextButton.hidden = true;
-
-    const progress =
-        (currentQuestion / quizQuestions.length) * 100;
-
-    document.getElementById('progressBar').style.width =
-        progress + '%';
-
-    // Vyberieme tri nesprávne odpovede.
-    const wrongAnswers = shuffleArray(
-        quizQuestions.filter(
-            word => word.english !== question.english
-        )
-    ).slice(0, 3);
-
-    // Správna odpoveď + tri nesprávne.
-    const options = shuffleArray([
-        question,
-        ...wrongAnswers
-    ]);
-
-    const container = document.getElementById('answerOptions');
-
-    container.innerHTML = '';
-
-    options.forEach(option => {
-
-        const button = document.createElement('button');
-
-        button.className = 'quiz-option';
-        button.textContent = option.english;
-
-        button.addEventListener('click', () => {
-            checkAnswer(button, option, question);
-        });
-
-        container.appendChild(button);
-
-    });
-}
-
-// Kontrola odpovede
-
-function checkAnswer(selectedButton, selected, correct) {
-    if (answered) {
-        return;
-    }
-
-    answered = true;
-
-    const buttons = document.querySelectorAll('.quiz-option');
-
-    buttons.forEach(button => {
-        button.disabled = true;
-
-        if (button.textContent === correct.english) {
-            button.classList.add('correct');
-        }
-    });
-
-    if (selected.english === correct.english) {
-
-        correctAnswers++;
-
-        document.getElementById('quizFeedback').textContent =
-            '✓ Správne! Výborne!';
-
-        document.getElementById('quizFeedback').style.color =
-            '#218838';
-
-    } else {
-
-        selectedButton.classList.add('wrong');
-
-        document.getElementById('quizFeedback').textContent =
-            '✗ Nesprávne. Správna odpoveď je: ' +
-            correct.english;
-
-        document.getElementById('quizFeedback').style.color =
-            '#dc3545';
-    }
-
-    nextButton.hidden = false;
-
-    nextButton.textContent =
-        currentQuestion === quizQuestions.length - 1
-            ? 'Zobraziť výsledok'
-            : 'Ďalšia otázka';
-}
-
-// Ďalšia otázka
-
-function nextQuizQuestion() {
-    currentQuestion++;
-
-    if (currentQuestion < quizQuestions.length) {
-        showQuestion();
-    } else {
-        finishQuiz();
-    }
-}
-
-// Výsledok testu
-
-function finishQuiz() {
-    document.getElementById('quizGame').hidden = true;
-    document.getElementById('quizResult').hidden = false;
-
-    document.getElementById('progressBar').style.width = '100%';
-
-    const percentage = Math.round(
-        (correctAnswers / quizQuestions.length) * 100
-    );
-
-    document.getElementById('finalPercentage').textContent =
-        percentage + ' %';
-
-    document.getElementById('finalScore').textContent =
-        'Správne odpovede: ' + correctAnswers +
-        ' z ' + quizQuestions.length;
-
-    let message;
-
-    if (percentage >= 90) {
-        message = '🏆 Fantastický výsledok! Angličtina ti ide výborne!';
-    } else if (percentage >= 75) {
-        message = '👏 Veľmi dobre! Ešte trochu precvičovania a budeš perfektný!';
-    } else if (percentage >= 60) {
-        message = '👍 Dobrý začiatok! Skús si zopakovať niektoré slovíčka.';
-    } else {
-        message = '💪 Nevzdávaj sa! Vráť sa k lekciám a skús test znova.';
-    }
-
-    document.getElementById('finalMessage').textContent =
-        message;
-}
-
-// Udalosti tlačidiel
-
-startButton.addEventListener('click', startQuiz);
-
-nextButton.addEventListener('click', nextQuizQuestion);
-
-restartButton.addEventListener('click', () => {
-    document.getElementById('quizResult').hidden = true;
-    document.getElementById('quizIntro').hidden = false;
-
-    checkQuizAvailability();
-});
-
-// Kontrola dostupnosti pri načítaní stránky
-
-checkQuizAvailability();
-(function initSentenceBuilder() {
     const lessons = Array.from(document.querySelectorAll('details.lesson'));
     if (!lessons.length) return;
 
@@ -1463,7 +1058,6 @@ checkQuizAvailability();
     const sentencesList = document.getElementById('sentencesList');
     const sentenceActions = document.getElementById('sentenceActions');
 
-    // Naplnenie výberu lekcií 1..N
     lessons.forEach((lesson, index) => {
         const num = index + 1;
         const labelText = `Lekcia ${num}`;
@@ -1478,7 +1072,6 @@ checkQuizAvailability();
         optTo.textContent = labelText;
         rangeTo.appendChild(optTo);
 
-        // Pridanie tlačidla "Otestuj sa" na koniec každej sekcie (lekcie)
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'lesson-test-trigger';
@@ -1493,7 +1086,6 @@ checkQuizAvailability();
         lesson.appendChild(btn);
     });
 
-    // Predvolený rozsah 1 až 10 (alebo max počet lekcií)
     rangeFrom.value = 1;
     rangeTo.value = Math.min(10, lessons.length);
 
@@ -1514,7 +1106,6 @@ checkQuizAvailability();
         return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    // Jednoduché šablóny viet postavené na základoch z Lekcie 0 + vybraných slovíčkach
     function makeSentenceFromPool(pool) {
         const subjectsToBe = [
             { sk: 'Ja som', en: 'I am' },
@@ -1642,7 +1233,7 @@ checkQuizAvailability();
         const anyHidden = Array.from(answers).some(el => !el.classList.contains('visible'));
         answers.forEach(el => el.classList.toggle('visible', anyHidden));
     });
-})();
+});
 </script>
 
 </body>
