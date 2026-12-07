@@ -349,7 +349,103 @@ summary {
         font-size: 20px;
     }
 }
+.lesson-test-trigger {
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: #eaf2ff;
+    color: #052c64;
+    border: 1px solid #2b83d5;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
+.lesson-test-trigger:hover {
+    background: #d7e7ff;
+}
+
+.sentence-builder {
+    background: white;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.sentence-builder h2 {
+    color: #052c64;
+    margin-top: 0;
+}
+
+.builder-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+.builder-controls label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    font-weight: bold;
+    color: #052c64;
+    gap: 5px;
+}
+
+.builder-controls select,
+.builder-controls input {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.sentence-item {
+    border: 1px solid #e5e9ef;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fafbfd;
+}
+
+.sentence-sk {
+    font-weight: bold;
+    color: #052c64;
+    margin-bottom: 8px;
+}
+
+.sentence-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.sentence-answer {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #e3f7e8;
+    border-left: 4px solid #28a745;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.sentence-answer.visible {
+    display: block;
+}
+
+.builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
 </style>
 </head>
 
@@ -954,7 +1050,41 @@ summary {
 
 </details>
 <!-- ZÁVEREČNÝ TEST -->
+<section class="sentence-builder" id="sentenceBuilder">
+    <h2>✍️ Tvorba viet – výber rozsahu lekcií</h2>
+    <p class="quiz-description">
+        Vyber si rozsah lekcií (alebo klikni na „Otestuj sa“ pri konkrétnej lekcii) a vygeneruj si vety na preklad do angličtiny.
+    </p>
 
+    <div class="builder-controls">
+        <label>
+            Od lekcie
+            <select id="rangeFrom"></select>
+        </label>
+
+        <label>
+            Do lekcie
+            <select id="rangeTo"></select>
+        </label>
+
+        <label>
+            Počet viet
+            <input type="number" id="sentenceCount" min="5" max="40" value="15">
+        </label>
+
+        <button type="button" class="quiz-button" id="generateSentencesBtn" style="margin-top:0;">
+            Vygenerovať vety
+        </button>
+    </div>
+
+    <div id="sentencesList"></div>
+
+    <div class="builder-actions" id="sentenceActions" hidden>
+        <button type="button" class="quiz-button" id="toggleAnswersBtn" style="margin-top:0;">
+            Zobraziť / skryť správne preklady
+        </button>
+    </div>
+</section>
 <section class="quiz-section" id="finalQuiz">
 
     <h2>🎓 Záverečný test – Lekcie 1 až 5</h2>
