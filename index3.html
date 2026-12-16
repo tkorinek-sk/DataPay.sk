@@ -123,8 +123,8 @@ a {
     left: 0;
     right: 0;
     top: 5px;
-    height: 21px;
-    border-top: 1.5px solid rgba(151, 125, 68, .72);
+    height: 24px;
+    border-top: 1.5px solid rgba(151, 125, 68, .78);
     border-radius: 0 0 50% 50%;
     transform: rotate(.15deg);
 }
@@ -142,6 +142,24 @@ a {
     box-shadow: 0 0 5px 2px var(--bulb-glow), 0 0 13px 4px var(--bulb-halo), 0 2px 3px rgba(40, 40, 40, .22);
     animation: dpLightGlow 3.2s ease-in-out infinite;
 }
+
+/* Jemne zvlnenie zavesenej snury – ziarovky kopiruju jej oblúk */
+.holiday-lights span:nth-child(1)  { transform: translateY(0); }
+.holiday-lights span:nth-child(2)  { transform: translateY(2px); }
+.holiday-lights span:nth-child(3)  { transform: translateY(4px); }
+.holiday-lights span:nth-child(4)  { transform: translateY(5px); }
+.holiday-lights span:nth-child(5)  { transform: translateY(7px); }
+.holiday-lights span:nth-child(6)  { transform: translateY(8px); }
+.holiday-lights span:nth-child(7)  { transform: translateY(9px); }
+.holiday-lights span:nth-child(8)  { transform: translateY(10px); }
+.holiday-lights span:nth-child(9)  { transform: translateY(10px); }
+.holiday-lights span:nth-child(10) { transform: translateY(9px); }
+.holiday-lights span:nth-child(11) { transform: translateY(8px); }
+.holiday-lights span:nth-child(12) { transform: translateY(7px); }
+.holiday-lights span:nth-child(13) { transform: translateY(5px); }
+.holiday-lights span:nth-child(14) { transform: translateY(4px); }
+.holiday-lights span:nth-child(15) { transform: translateY(2px); }
+.holiday-lights span:nth-child(16) { transform: translateY(0); }
 
 /* Každá žiarovka má vlastnú farbu */
 .holiday-lights span:nth-child(5n + 1) {
