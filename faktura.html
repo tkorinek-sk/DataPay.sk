@@ -822,6 +822,23 @@
         .ico-status.error { color:#b91c1c; }
         .ico-status.ok { color:#047857; }
         @media(max-width:480px) { .ico-lookup { flex-wrap:wrap; } }
+
+        /* DataPay e-faktúra test modal */
+        .xml-modal-backdrop{position:fixed;inset:0;background:rgba(7,20,43,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+        .xml-modal-backdrop.open{display:flex}
+        .xml-modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.28);padding:26px;color:#17243a}
+        .xml-modal h2{margin:0 0 8px;font-size:22px;color:#052c64}
+        .xml-modal p{line-height:1.55;color:#526174;margin:8px 0 16px}
+        .xml-modal .xml-field{margin:14px 0}
+        .xml-modal .xml-field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}
+        .xml-modal .xml-field input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+        .xml-modal .xml-help{font-size:12px;color:#64748b;margin-top:5px}
+        .xml-modal .xml-error{display:none;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;padding:12px 14px;border-radius:9px;white-space:pre-line;margin:14px 0;font-size:13px}
+        .xml-modal .xml-note{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:11px 13px;border-radius:9px;font-size:12px;line-height:1.5;margin:14px 0}
+        .xml-modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+        .xml-modal .xml-close{float:right;border:0;background:transparent;font-size:25px;line-height:1;color:#64748b;cursor:pointer}
+        @media(max-width:600px){.xml-modal{padding:20px}.xml-modal-actions button{flex:1}}
+
     </style>
 </head>
 
@@ -876,6 +893,10 @@
                 <button class="btn btn-primary" onclick="downloadPDF()">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Stiahnuť PDF
+                </button>
+                <button class="btn btn-outline" type="button" onclick="openXmlModal()" title="Vytvoriť štruktúrovanú e-faktúru UBL 2.1">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+                    Stiahnuť XML (e-faktúra)
                 </button>
                 <button class="btn btn-accent" onclick="printInvoice()">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
@@ -1864,7 +1885,193 @@ async function downloadPDF() {
 
 
 
+
+
+        // ------------------------------------------------------------
+        // DataPay Peppol BIS Billing 3.0 / UBL 2.1 – testovací export
+        // Podporovaný rozsah: tuzemská EUR faktúra, platiteľ DPH,
+        // štandardné sadzby 5/19/23 %. Ostatné režimy sa bezpečne blokujú.
+        // ------------------------------------------------------------
+        function xmlEscape(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
+        }
+        function xmlMoney(value) { return round2(value).toFixed(2); }
+        function xmlDigits(value) { return String(value || '').replace(/\D/g, ''); }
+        function normalizePeppolId(value) {
+            const raw = String(value || '').trim();
+            if (/^0245:/i.test(raw)) return '0245:' + raw.split(':').slice(1).join(':').replace(/\s/g, '');
+            return '0245:' + raw.replace(/\s/g, '');
+        }
+        function openXmlModal() {
+            const supDic = xmlDigits(val('supDic'));
+            const custDic = xmlDigits(val('custDic'));
+            $('xmlSupplierId').value = supDic ? '0245:' + supDic : '';
+            $('xmlCustomerId').value = custDic ? '0245:' + custDic : '';
+            $('xmlErrors').style.display = 'none';
+            $('xmlErrors').textContent = '';
+            $('xmlModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => $('xmlSupplierId').focus(), 30);
+        }
+        function closeXmlModal() {
+            $('xmlModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function showXmlErrors(errors) {
+            const box = $('xmlErrors');
+            box.textContent = errors.map((e, i) => (i + 1) + '. ' + e).join('\n');
+            box.style.display = errors.length ? 'block' : 'none';
+            if (errors.length) box.scrollIntoView({behavior:'smooth', block:'nearest'});
+        }
+        function validateXmlExport(supplierId, customerId) {
+            const errors = [];
+            const c = calculate();
+            const idPattern = /^0245:\d{10}$/;
+            if (!idPattern.test(supplierId)) errors.push('Peppol ID dodávateľa musí mať tvar 0245:DIČ (DIČ zvyčajne obsahuje 10 číslic).');
+            if (!idPattern.test(customerId)) errors.push('Peppol ID odberateľa musí mať tvar 0245:DIČ (DIČ zvyčajne obsahuje 10 číslic).');
+            if (!validateInvoice(false)) errors.push('Niektoré povinné údaje faktúry chýbajú alebo nie sú správne. Skontrolujte aj červené upozornenie vo formulári.');
+            if (!$('isDphPayer').checked) errors.push('Táto testovacia verzia zatiaľ nepodporuje faktúry dodávateľa, ktorý nie je platiteľom DPH.');
+            if ((val('taxMode') || 'domestic') !== 'domestic') errors.push('Zatiaľ je podporované iba bežné tuzemské dodanie. Prenesenie daňovej povinnosti, oslobodenie, § 43 a vývoz doplníme po samostatnom mapovaní pravidiel.');
+            if ((val('currency') || 'EUR') !== 'EUR') errors.push('Testovací export zatiaľ podporuje iba menu EUR.');
+            if (!val('supDic')) errors.push('Dodávateľovi chýba DIČ.');
+            if (!val('custDic')) errors.push('Odberateľovi chýba DIČ.');
+            if (!val('supIcdph')) errors.push('Platiteľ DPH musí mať vyplnené IČ DPH dodávateľa.');
+            if (itemsState.some(x => ![5,19,23].includes(Number(x.vat)))) errors.push('Všetky položky musia mať štandardnú sadzbu DPH 5 %, 19 % alebo 23 %. Nulová sadzba a oslobodenia zatiaľ nie sú podporované.');
+            if (itemsState.some(x => Number(x.discount || 0) < 0 || Number(x.discount || 0) >= 100)) errors.push('Zľava na položke musí byť od 0 % do menej ako 100 %.');
+            if (itemsState.some(x => !Number.isFinite(Number(x.qty)) || !Number.isFinite(Number(x.price)))) errors.push('Množstvo a jednotková cena musia byť číselné hodnoty.');
+            if (num('advance') < 0 || num('paid') < 0) errors.push('Záloha a uhradená suma nesmú byť záporné.');
+            if (round2(num('advance') + num('paid')) > c.gross) errors.push('Súčet zálohy a uhradenej sumy je vyšší ako celková suma faktúry.');
+            if (val('supDic') && xmlDigits(val('supDic')) !== supplierId.split(':')[1]) errors.push('Peppol ID dodávateľa sa nezhoduje s DIČ vo formulári.');
+            if (val('custDic') && xmlDigits(val('custDic')) !== customerId.split(':')[1]) errors.push('Peppol ID odberateľa sa nezhoduje s DIČ vo formulári.');
+            return errors;
+        }
+        function buildUBLInvoice(supplierId, customerId) {
+            const c = calculate();
+            const currency = 'EUR';
+            const supplierVat = val('supIcdph').replace(/\s/g,'').toUpperCase();
+            const supplierDic = xmlDigits(val('supDic'));
+            const supplierIco = xmlDigits(val('supIco'));
+            const customerIco = xmlDigits(val('custIco'));
+            const issue = val('dateIssue');
+            const supply = val('dateSupply');
+            const due = val('dateDue');
+            const prepaid = round2(num('advance') + num('paid'));
+            const payable = round2(c.gross - prepaid);
+            const lineData = c.rows.map((r, i) => {
+                const grossBeforeDiscount = round2(Number(r.item.qty) * Number(r.item.price));
+                const allowance = round2(grossBeforeDiscount - r.base);
+                return { ...r, id: i + 1, grossBeforeDiscount, allowance, net: round2(r.base), vat: round2(r.base * r.rate / 100), total: round2(r.base + r.base * r.rate / 100) };
+            });
+            const taxGroups = new Map();
+            lineData.forEach(line => {
+                const key = String(line.rate);
+                const current = taxGroups.get(key) || { rate: line.rate, base: 0, tax: 0 };
+                current.base = round2(current.base + line.net);
+                current.tax = round2(current.tax + line.vat);
+                taxGroups.set(key, current);
+            });
+            const xmlBase = round2(lineData.reduce((sum, line) => sum + line.net, 0));
+            const xmlTax = round2([...taxGroups.values()].reduce((sum, group) => sum + group.tax, 0));
+            const xmlGross = round2(xmlBase + xmlTax);
+            const taxSubtotals = [...taxGroups.values()].map(g => `
+      <cac:TaxSubtotal>
+        <cbc:TaxableAmount currencyID="${currency}">${xmlMoney(g.base)}</cbc:TaxableAmount>
+        <cbc:TaxAmount currencyID="${currency}">${xmlMoney(g.tax)}</cbc:TaxAmount>
+        <cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>${g.rate}</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory>
+      </cac:TaxSubtotal>`).join('');
+            const lines = lineData.map(line => `
+    <cac:InvoiceLine>
+      <cbc:ID>${line.id}</cbc:ID>
+      <cbc:InvoicedQuantity unitCode="C62">${Number(line.item.qty).toString()}</cbc:InvoicedQuantity>
+      <cbc:LineExtensionAmount currencyID="${currency}">${xmlMoney(line.net)}</cbc:LineExtensionAmount>
+      ${line.allowance > 0 ? `<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:AllowanceChargeReason>Zľava ${Number(line.item.discount)} %</cbc:AllowanceChargeReason><cbc:MultiplierFactorNumeric>${Number(line.item.discount).toFixed(2)}</cbc:MultiplierFactorNumeric><cbc:Amount currencyID="${currency}">${xmlMoney(line.allowance)}</cbc:Amount><cbc:BaseAmount currencyID="${currency}">${xmlMoney(line.grossBeforeDiscount)}</cbc:BaseAmount></cac:AllowanceCharge>` : ''}
+      <cac:Item><cbc:Name>${xmlEscape(line.item.name)}</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>${line.rate}</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
+      <cac:Price><cbc:PriceAmount currencyID="${currency}">${xmlMoney(Number(line.item.price))}</cbc:PriceAmount><cbc:BaseQuantity unitCode="C62">1</cbc:BaseQuantity></cac:Price>
+    </cac:InvoiceLine>`).join('');
+            const optionalRef = val('orderRef') ? `<cac:OrderReference><cbc:ID>${xmlEscape(val('orderRef'))}</cbc:ID></cac:OrderReference>` : '';
+            const supplierCompanyId = supplierIco ? `<cbc:CompanyID>${supplierIco}</cbc:CompanyID>` : '';
+            const customerCompanyId = customerIco ? `<cbc:CompanyID>${customerIco}</cbc:CompanyID>` : '';
+            const iban = val('supIban').replace(/\s/g,'').toUpperCase();
+            const paymentMeans = val('paymentMethod') === 'Bankový prevod' ? `<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cbc:PaymentID>${xmlEscape(val('invVS') || val('invNumber'))}</cbc:PaymentID>${iban ? `<cac:PayeeFinancialAccount><cbc:ID>${xmlEscape(iban)}</cbc:ID></cac:PayeeFinancialAccount>` : ''}</cac:PaymentMeans>` : '';
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>${xmlEscape(val('invNumber'))}</cbc:ID>
+  <cbc:IssueDate>${issue}</cbc:IssueDate>
+  <cbc:DueDate>${due}</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>${currency}</cbc:DocumentCurrencyCode>
+  ${optionalRef}
+  <cac:AccountingSupplierParty><cac:Party>
+    <cbc:EndpointID schemeID="0245">${xmlEscape(supplierId.split(':')[1])}</cbc:EndpointID>
+    <cac:PartyName><cbc:Name>${xmlEscape(val('supName'))}</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>${xmlEscape(val('supStreet'))}</cbc:StreetName><cbc:CityName>${xmlEscape(val('supCity'))}</cbc:CityName><cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+    <cac:PartyTaxScheme><cbc:CompanyID>${xmlEscape(supplierVat)}</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>${xmlEscape(val('supName'))}</cbc:RegistrationName>${supplierCompanyId}</cac:PartyLegalEntity>
+  </cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party>
+    <cbc:EndpointID schemeID="0245">${xmlEscape(customerId.split(':')[1])}</cbc:EndpointID>
+    <cac:PartyName><cbc:Name>${xmlEscape(val('custName'))}</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>${xmlEscape(val('custStreet'))}</cbc:StreetName><cbc:CityName>${xmlEscape(val('custCity'))}</cbc:CityName><cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+    ${customerCompanyId ? `<cac:PartyLegalEntity><cbc:RegistrationName>${xmlEscape(val('custName'))}</cbc:RegistrationName>${customerCompanyId}</cac:PartyLegalEntity>` : `<cac:PartyLegalEntity><cbc:RegistrationName>${xmlEscape(val('custName'))}</cbc:RegistrationName></cac:PartyLegalEntity>`}
+  </cac:Party></cac:AccountingCustomerParty>
+  ${paymentMeans}
+  <cac:TaxTotal><cbc:TaxAmount currencyID="${currency}">${xmlMoney(c.tax)}</cbc:TaxAmount>${taxSubtotals}
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="${currency}">${xmlMoney(xmlBase)}</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="${currency}">${xmlMoney(xmlBase)}</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="${currency}">${xmlMoney(xmlGross)}</cbc:TaxInclusiveAmount>
+    ${prepaid > 0 ? `<cbc:PrepaidAmount currencyID="${currency}">${xmlMoney(prepaid)}</cbc:PrepaidAmount>` : ''}
+    <cbc:PayableAmount currencyID="${currency}">${xmlMoney(round2(xmlGross - prepaid))}</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  ${lines}
+</ubl:Invoice>`;
+        }
+        function downloadUBLXML() {
+            const supplierId = normalizePeppolId($('xmlSupplierId').value);
+            const customerId = normalizePeppolId($('xmlCustomerId').value);
+            const errors = validateXmlExport(supplierId, customerId);
+            if (errors.length) { showXmlErrors(errors); return; }
+            try {
+                const xml = buildUBLInvoice(supplierId, customerId);
+                // Kontrola, či prehliadač vie XML syntakticky parsovať.
+                const parsed = new DOMParser().parseFromString(xml, 'application/xml');
+                if (parsed.querySelector('parsererror')) throw new Error('Vygenerované XML nie je syntakticky správne.');
+                const blob = new Blob([xml], {type:'application/xml;charset=utf-8'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const safeName = (val('invNumber') || 'faktura').replace(/[^a-zA-Z0-9_-]/g, '_');
+                a.href = url; a.download = `Faktura_${safeName}.xml`;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showXmlErrors([]);
+                closeXmlModal();
+                alert('XML súbor bol vytvorený a stiahnutý. Ide o testovací export – pred produkčným použitím ho ešte overíme v oficiálnom Peppol validátore.');
+            } catch (err) {
+                showXmlErrors([err.message || 'XML sa nepodarilo vytvoriť.']);
+            }
+        }
+
     </script>
+
+<div class="xml-modal-backdrop" id="xmlModal" role="dialog" aria-modal="true" aria-labelledby="xmlModalTitle" onclick="if(event.target===this)closeXmlModal()">
+  <div class="xml-modal">
+    <button class="xml-close" type="button" aria-label="Zavrieť" onclick="closeXmlModal()">×</button>
+    <h2 id="xmlModalTitle">Export e-faktúry do XML</h2>
+    <p>Pred vytvorením XML skontrolujeme faktúru a identifikátory účastníkov. Pre slovenské subjekty sa Peppol identifikátor skladá zo schémy <strong>0245</strong> a DIČ.</p>
+    <div class="xml-field"><label for="xmlSupplierId">Peppol ID dodávateľa</label><input id="xmlSupplierId" type="text" placeholder="0245:1234567890" autocomplete="off"><div class="xml-help">Predvyplní sa z DIČ dodávateľa. Skontrolujte správnosť.</div></div>
+    <div class="xml-field"><label for="xmlCustomerId">Peppol ID odberateľa</label><input id="xmlCustomerId" type="text" placeholder="0245:0987654321" autocomplete="off"><div class="xml-help">Predvyplní sa z DIČ odberateľa. Ak odberateľ nemá DIČ, export v slovenskom Peppol režime nie je možné dokončiť.</div></div>
+    <div class="xml-note"><strong>Testovacia verzia:</strong> XML sa iba stiahne do počítača. Faktúra sa tým neodošle cez Peppol. Aktuálne podporujeme bežnú tuzemskú faktúru v EUR s platiteľom DPH a sadzbami 5 %, 19 % alebo 23 %. Ostatné režimy zatiaľ zablokujeme, aby nevznikol nesprávny daňový doklad.</div>
+    <div class="xml-error" id="xmlErrors" role="alert"></div>
+    <div class="xml-modal-actions">
+      <button class="btn btn-outline" type="button" onclick="closeXmlModal()">Zrušiť</button>
+      <button class="btn btn-primary" type="button" onclick="downloadUBLXML()">Skontrolovať a stiahnuť XML</button>
+    </div>
+  </div>
+</div>
+
 </body>
 
 </html>
