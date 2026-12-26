@@ -910,17 +910,10 @@
                 </div>
                 <p class="mode-hint" id="modeHint" aria-live="polite">Pokročilé polia sú skryté, nie odstránené. Kedykoľvek môžete prepnúť na komplexnú faktúru.</p>
                 
-                <!-- Status platiteľa DPH -->
-                <div class="form-group" style="margin-bottom:8px;">
-                    <label for="supplierVatStatus">Je dodávateľ platiteľom DPH?</label>
-                    <select id="supplierVatStatus" class="form-control" onchange="updateInvoice()">
-                        <option value="unknown" selected>Neviem – potrebujem overiť</option>
-                        <option value="payer">Áno, je platiteľom DPH</option>
-                        <option value="nonpayer">Nie, nie je platiteľom DPH</option>
-                    </select>
-                    <small id="supplierVatStatusHelp" style="display:block;color:#64748b;font-size:11px;margin-top:6px;line-height:1.5;">
-                        Ak si nie ste istý, najskôr overte status dodávateľa. Generátor ho nebude automaticky predpokladať.
-                    </small>
+                <!-- Platiteľ DPH: predvolene vypnuté -->
+                <div class="toggle-container">
+                    <input type="checkbox" id="isDphPayer" onchange="updateInvoice()">
+                    <label for="isDphPayer">Dodávateľ je platiteľom DPH</label>
                 </div>
 
                 <div class="advanced-only" id="advancedTaxFields">
@@ -1419,9 +1412,7 @@
         }
 
         function calculate() {
-            const vatStatus = val('supplierVatStatus') || 'unknown';
-            const payer = vatStatus === 'payer';
-            const vatStatusKnown = vatStatus !== 'unknown';
+            const payer = !!$('isDphPayer')?.checked;
             const mode = val('taxMode') || 'domestic';
             const taxable = payer && mode === 'domestic';
             const groups = new Map();
@@ -1445,7 +1436,7 @@
 
             const gross = round2(base + tax);
             const due = round2(Math.max(0, gross - round2(num('advance')) - round2(num('paid'))));
-            return { payer, vatStatus, vatStatusKnown, mode, taxable, rows, summary, base: round2(base), tax: round2(tax), gross, due };
+            return { payer, mode, taxable, rows, summary, base: round2(base), tax: round2(tax), gross, due };
         }
 
         function validateInvoice(forExport = false) {
@@ -1467,7 +1458,6 @@
                 errors.push('Splatnosť predchádza vystaveniu.');
             }
 
-            if (forExport && !c.vatStatusKnown) errors.push('Pred vystavením faktúry vyberte, či je dodávateľ platiteľom DPH. Ak si nie ste istý, najskôr overte jeho status.');
             if (c.payer && !val('supIcdph')) errors.push('Platiteľ DPH musí vyplniť IČ DPH.');
             if (c.mode !== 'domestic' && !c.payer) errors.push('Osobitný režim v tejto verzii vyžaduje platiteľa DPH.');
             if (c.mode !== 'domestic' && !val('legalRef')) errors.push('Doplňte a overte právny dôvod osobitného režimu.');
@@ -1531,19 +1521,11 @@
 
             if ($('prevSupAddress')) $('prevSupAddress').innerHTML = escapeHTML(val('supStreet')) + '<br>' + escapeHTML(val('supCity'));
             if ($('prevSupTaxInfo')) {
-                const vatStatusLine = !c.vatStatusKnown
-                    ? '<br><strong style="color:#b45309">Status platiteľa DPH nebol zadaný</strong>'
-                    : (c.payer ? '<br>IČ DPH: ' + escapeHTML(val('supIcdph') || '---') : '<br>Nie je platiteľ DPH');
+                const vatStatusLine = c.payer
+                    ? '<br>IČ DPH: ' + escapeHTML(val('supIcdph') || '---')
+                    : '<br>Nie je platiteľ DPH';
                 $('prevSupTaxInfo').innerHTML = 'IČO: ' + escapeHTML(val('supIco') || '---') + '<br>DIČ: ' + escapeHTML(val('supDic') || '---') +
                     vatStatusLine + (val('registry') ? '<br>' + escapeHTML(val('registry')) : '');
-            }
-            if ($('supplierVatStatusHelp')) {
-                const help = {
-                    unknown: 'Ak si nie ste istý, najskôr overte status dodávateľa. Generátor ho nebude automaticky predpokladať.',
-                    payer: 'DPH sa vypočíta podľa sadzby nastavenej pri každej položke. Nezabudnite doplniť IČ DPH dodávateľa.',
-                    nonpayer: 'DPH sa nebude účtovať. Na faktúre sa uvedie, že dodávateľ nie je platiteľom DPH.'
-                };
-                $('supplierVatStatusHelp').textContent = help[c.vatStatus] || help.unknown;
             }
 
             txt('prevCustName', val('custName') || 'Odberateľ');
@@ -1689,7 +1671,7 @@ if ($('taxBreakdown')) {
         }
 
         function loadSampleData() {
-            if ($('supplierVatStatus')) $('supplierVatStatus').value = 'unknown';
+            if ($('isDphPayer')) $('isDphPayer').checked = false;
             if ($('supName')) $('supName').value = 'Vzorová firma s.r.o.';
             if ($('supStreet')) $('supStreet').value = 'Mlynské Nivy 10';
             if ($('supCity')) $('supCity').value = '821 09 Bratislava';
@@ -1716,7 +1698,7 @@ if ($('taxBreakdown')) {
         }
 
         function clearForm() {
-            if ($('supplierVatStatus')) $('supplierVatStatus').value = 'unknown';
+            if ($('isDphPayer')) $('isDphPayer').checked = false;
             ['supName', 'supStreet', 'supCity', 'supIco', 'supDic', 'supIcdph', 'supIban', 'supSwift',
              'custName', 'custStreet', 'custCity', 'custIco', 'custDic', 'custIcdph',
              'invNumber', 'invVS', 'invNote'].forEach(id => { if ($(id)) $(id).value = ''; });
