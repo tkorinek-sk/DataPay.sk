@@ -954,8 +954,8 @@
                         <input id="legalRef" class="form-control" oninput="updateInvoice()" placeholder="Napr. konkrétne ustanovenie zákona">
                     </div>
                     <div class="form-group">
-                        <label>Číslo objednávky / referencia</label>
-                        <input id="orderRef" class="form-control" oninput="updateInvoice()">
+                        <label>Číslo objednávky odberateľa (BT-13)</label>
+                        <input id="orderRef" class="form-control" oninput="updateInvoice()" placeholder="Napr. OBJ-2026-001">
                     </div>
                     <div class="form-group">
                         <label>Zápis dodávateľa v registri</label>
@@ -1907,6 +1907,13 @@ async function downloadPDF() {
             const custDic = xmlDigits(val('custDic'));
             $('xmlSupplierId').value = supDic ? '0245:' + supDic : '';
             $('xmlCustomerId').value = custDic ? '0245:' + custDic : '';
+            $('xmlBuyerReference').value = '';
+            const existingOrderRef = val('orderRef').trim();
+            $('xmlReferenceHelp').textContent = existingOrderRef
+                ? 'Číslo objednávky ' + existingOrderRef + ' je už vyplnené vo faktúre a použije sa automaticky. Referenciu BT-10 preto nemusíte zadávať.'
+                : 'Číslo objednávky nie je vyplnené. Zadajte referenciu odberateľa (BT-10). Ak ju nezadáte, export sa zastaví.';
+            $('xmlBuyerReference').disabled = !!existingOrderRef;
+            $('xmlBuyerReference').placeholder = existingOrderRef ? 'Použije sa číslo objednávky z faktúry' : 'Napr. REF-2026-001';
             $('xmlErrors').style.display = 'none';
             $('xmlErrors').textContent = '';
             $('xmlModal').classList.add('open');
@@ -1935,6 +1942,7 @@ async function downloadPDF() {
             if ((val('currency') || 'EUR') !== 'EUR') errors.push('Testovací export zatiaľ podporuje iba menu EUR.');
             if (!val('supDic')) errors.push('Dodávateľovi chýba DIČ.');
             if (!val('custDic')) errors.push('Odberateľovi chýba DIČ.');
+            if (!val('orderRef').trim() && !$('xmlBuyerReference').value.trim()) errors.push('Chýba referencia odberateľa. Vyplňte číslo objednávky odberateľa (BT-13) vo formulári faktúry alebo referenciu odberateľa (BT-10) v tomto okne.');
             if (!val('supIcdph')) errors.push('Platiteľ DPH musí mať vyplnené IČ DPH dodávateľa.');
             if (itemsState.some(x => ![5,19,23].includes(Number(x.vat)))) errors.push('Všetky položky musia mať štandardnú sadzbu DPH 5 %, 19 % alebo 23 %. Nulová sadzba a oslobodenia zatiaľ nie sú podporované.');
             if (itemsState.some(x => Number(x.discount || 0) < 0 || Number(x.discount || 0) >= 100)) errors.push('Zľava na položke musí byť od 0 % do menej ako 100 %.');
@@ -1988,7 +1996,11 @@ async function downloadPDF() {
       <cac:Item><cbc:Name>${xmlEscape(line.item.name)}</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>${line.rate}</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>
       <cac:Price><cbc:PriceAmount currencyID="${currency}">${xmlMoney(Number(line.item.price))}</cbc:PriceAmount><cbc:BaseQuantity unitCode="C62">1</cbc:BaseQuantity></cac:Price>
     </cac:InvoiceLine>`).join('');
-            const optionalRef = val('orderRef') ? `<cac:OrderReference><cbc:ID>${xmlEscape(val('orderRef'))}</cbc:ID></cac:OrderReference>` : '';
+            const orderReference = val('orderRef').trim();
+            const buyerReference = $('xmlBuyerReference').value.trim();
+            const referenceXml = orderReference
+                ? `<cac:OrderReference><cbc:ID>${xmlEscape(orderReference)}</cbc:ID></cac:OrderReference>`
+                : `<cbc:BuyerReference>${xmlEscape(buyerReference)}</cbc:BuyerReference>`;
             const supplierCompanyId = supplierIco ? `<cbc:CompanyID>${supplierIco}</cbc:CompanyID>` : '';
             const customerCompanyId = customerIco ? `<cbc:CompanyID>${customerIco}</cbc:CompanyID>` : '';
             const iban = val('supIban').replace(/\s/g,'').toUpperCase();
@@ -2002,7 +2014,7 @@ async function downloadPDF() {
   <cbc:DueDate>${due}</cbc:DueDate>
   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
   <cbc:DocumentCurrencyCode>${currency}</cbc:DocumentCurrencyCode>
-  ${optionalRef}
+  ${referenceXml}
   <cac:AccountingSupplierParty><cac:Party>
     <cbc:EndpointID schemeID="0245">${xmlEscape(supplierId.split(':')[1])}</cbc:EndpointID>
     <cac:PartyName><cbc:Name>${xmlEscape(val('supName'))}</cbc:Name></cac:PartyName>
@@ -2063,6 +2075,11 @@ async function downloadPDF() {
     <p>Pred vytvorením XML skontrolujeme faktúru a identifikátory účastníkov. Pre slovenské subjekty sa Peppol identifikátor skladá zo schémy <strong>0245</strong> a DIČ.</p>
     <div class="xml-field"><label for="xmlSupplierId">Peppol ID dodávateľa</label><input id="xmlSupplierId" type="text" placeholder="0245:1234567890" autocomplete="off"><div class="xml-help">Predvyplní sa z DIČ dodávateľa. Skontrolujte správnosť.</div></div>
     <div class="xml-field"><label for="xmlCustomerId">Peppol ID odberateľa</label><input id="xmlCustomerId" type="text" placeholder="0245:0987654321" autocomplete="off"><div class="xml-help">Predvyplní sa z DIČ odberateľa. Ak odberateľ nemá DIČ, export v slovenskom Peppol režime nie je možné dokončiť.</div></div>
+    <div class="xml-field">
+      <label for="xmlBuyerReference">Referencia odberateľa (BT-10)</label>
+      <input id="xmlBuyerReference" type="text" placeholder="Napr. REF-2026-001" autocomplete="off" maxlength="100">
+      <div class="xml-help" id="xmlReferenceHelp">Ak je v hlavnom formulári vyplnené číslo objednávky odberateľa (BT-13), použijeme ho. Inak zadajte referenciu odberateľa. Aspoň jeden z týchto údajov je povinný.</div>
+    </div>
     <div class="xml-note"><strong>Testovacia verzia:</strong> XML sa iba stiahne do počítača. Faktúra sa tým neodošle cez Peppol. Aktuálne podporujeme bežnú tuzemskú faktúru v EUR s platiteľom DPH a sadzbami 5 %, 19 % alebo 23 %. Ostatné režimy zatiaľ zablokujeme, aby nevznikol nesprávny daňový doklad.</div>
     <div class="xml-error" id="xmlErrors" role="alert"></div>
     <div class="xml-modal-actions">
