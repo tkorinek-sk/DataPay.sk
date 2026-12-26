@@ -1216,7 +1216,10 @@
 
                             <div class="inv-totals-box">
                                 <div id="taxBreakdown"></div>
-                                <div class="inv-total-row"><span>Celkom:</span><span id="prevGross">0.00 €</span></div>
+                                <div class="inv-total-row">
+    <span id="prevGrossLabel">Celkom:</span>
+    <span id="prevGross">0.00 €</span>
+</div>
                                 <div class="inv-total-row"><span>Záloha:</span><span id="prevAdvance">0.00 €</span></div>
                                 <div class="inv-total-row"><span>Uhradené:</span><span id="prevPaid">0.00 €</span></div>
                                 <div class="inv-total-row grand-total"><span>K úhrade:</span><span id="prevGrandTotal">0.00 €</span></div>
@@ -1552,16 +1555,65 @@
                 }
             }
 
-            if ($('taxBreakdown')) {
-                $('taxBreakdown').replaceChildren();
-                for (const { rate, net, vat } of c.summary) {
-                    const row = document.createElement('div');
-                    row.innerHTML = `<div class="inv-total-row"><span>${c.taxable ? 'Základ ' + rate + ' %' : 'Základ'}:</span><span>${money(net)}</span></div>${c.taxable ? `<div class="inv-total-row"><span>DPH ${rate} %:</span><span>${money(vat)}</span></div>` : ''}`;
-                    $('taxBreakdown').append(row);
-                }
-            }
+
+if ($('taxBreakdown')) {
+    const breakdown = $('taxBreakdown');
+    breakdown.replaceChildren();
+
+    // Rekapitulácia jednotlivých sadzieb DPH
+    for (const { rate, net, vat } of c.summary) {
+        const row = document.createElement('div');
+
+        row.innerHTML = `
+            <div class="inv-total-row">
+                <span>${c.taxable ? 'Základ ' + rate + ' %:' : 'Základ:'}</span>
+                <span>${money(net)}</span>
+            </div>
+            ${c.taxable ? `
+                <div class="inv-total-row">
+                    <span>DPH ${rate} %:</span>
+                    <span>${money(vat)}</span>
+                </div>
+            ` : ''}
+        `;
+
+        breakdown.append(row);
+    }
+
+    // Súhrnná rekapitulácia DPH
+    if (c.taxable) {
+        const separator = document.createElement('div');
+        separator.style.borderTop = '1px solid #cbd5e1';
+        separator.style.margin = '8px 0';
+
+        breakdown.append(separator);
+
+        const baseRow = document.createElement('div');
+        baseRow.className = 'inv-total-row';
+        baseRow.innerHTML = `
+            <strong>Základ dane spolu:</strong>
+            <strong>${money(c.base)}</strong>
+        `;
+        breakdown.append(baseRow);
+
+        const taxRow = document.createElement('div');
+        taxRow.className = 'inv-total-row';
+        taxRow.style.fontWeight = '800';
+        taxRow.style.color = '#052c64';
+        taxRow.innerHTML = `
+            <span>DPH spolu:</span>
+            <span>${money(c.tax)}</span>
+        `;
+        breakdown.append(taxRow);
+    }
+}
+
 
             txt('prevGross', money(c.gross));
+            txt(
+    'prevGrossLabel',
+    c.taxable ? 'Celkom s DPH:' : 'Celkom:'
+);
             txt('prevAdvance', money(num('advance')));
             txt('prevPaid', money(num('paid')));
             txt('prevGrandTotal', money(c.due));
